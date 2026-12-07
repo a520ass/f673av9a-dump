@@ -1,0 +1,37 @@
+<%
+IMPORT FILE "manager_plugin_gch.gch";
+IMPORT FILE "manager_plugin_conf_js.gch";
+%>
+<table class="table" width="450px" border="0" id="vlan_binding">
+<tr>
+<td class="td1"><span id="Fnt_Pluginpath">&?Plugin01;</span></td>
+<td class="td2">
+<input  type="text" name="Frm_Pluginpath" id="Frm_Pluginpath" class="inputId6" value="" />
+</td>
+</tr>
+<tr>
+<td class="td1"><span id="Fnt_Pluginname">&?Plugin02;</span></td>
+<td class="td2">
+<input name="Frm_Pluginname" id="Frm_Pluginname" type="text" value="" class="inputId" />
+</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2">
+<input name="" type="submit" id="Frm_install" class="button" value="&?install;" onclick="Install()"/>
+</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+</table>
+<table id="Plugin_Table" class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?Plugin02;</td>
+<td>&?Plugin03;</td>
+<td>&?Plugin04;</td>
+<td>&?Plugin05;</td>
+<td>&?Plugin08;</td>
+</tr>
+</table>

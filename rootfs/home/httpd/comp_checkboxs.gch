@@ -1,0 +1,148 @@
+<%
+IMPORT FILE "port_info.gch";
+var trIdPrefix = "TR_PortBind";
+function portBindCheckboxs()
+{
+var v = "";
+var lanLineIndex=0;
+for(;lanLineIndex<(lan_port_num+3)/4;lanLineIndex++){
+v += '<tr id=\"' + trIdPrefix + lanLineIndex +'\">\n';
+if(lanLineIndex == 0){
+v += '<td class="td1_2">&?wan092;</td>\n';
+}
+else{
+v += '<td class="td1_2"></td>\n';
+}
+v += '<td class="td2">\n';
+for(var i=4*lanLineIndex; i<(lan_port_num-4*lanLineIndex); i++)
+{
+if (PonMode == 3){
+if (i == 0){
+v += '<input id=\"Frm_PortETH' + (i+1) + '\" type="\checkbox\" style="\display: none;\" value=\"\"/>';
+}
+v += '<input id=\"Frm_PortETH' + (i+2) + '\" type="\checkbox\" value=\"\"/>' + LAN_PortName[i] + '&nbsp&nbsp';
+}else{
+v += '<input id=\"Frm_PortETH' + (i+1) + '\" type="\checkbox\" value=\"\"/>' + LAN_PortName[i] + '&nbsp&nbsp';
+}
+}
+v += '</td>\n</tr>\n';
+}
+for(var wlanLineIndex=0;wlanLineIndex<wlan_card_num;wlanLineIndex++){
+v += '<tr id=\"' + trIdPrefix + (lanLineIndex+wlanLineIndex) +'\">\n';
+v += '<td class="td1_2"></td>\n';
+v += '<td class="td2">\n';
+for(var i=wlan_num_per_card*wlanLineIndex; i<wlan_num_per_card*(wlanLineIndex+1); i++)
+{
+v += '<input id=\"Frm_PortWLAN' + (i+1) + '\" type="\checkbox\" value=\"\"/>' + WLAN_PortName[i] + '&nbsp\n';
+}
+v += '</td>\n</tr>\n';
+}
+=v;
+recordServerOutput(v);
+}
+%>
+<script language="javascript">
+var portBindObj = {
+param: "LanInterface",
+dataPrefix: "<%=PortInstPrefix;%>",
+dataList: PortInstSuffix,
+idPrefix: "Frm_Port",
+createDom: function(){
+},
+clearDom: function(){
+for(var i=0;i<this.dataList.length;i++){
+var obj = getObj(this.idPrefix+this.dataList[i]);
+if(obj){
+obj.checked = false;
+}
+}
+},
+paramToDom: function(index){
+var paramValue = getValue(this.param + index);
+this.clearDom();
+for(var i=0;i<this.dataList.length;i++){
+var data = this.dataList[i];
+if(paramValue.indexOf(data) >= 0){
+getObj(this.idPrefix+data).checked = true;
+}
+}
+},
+domToParam: function(){
+var paramValue = "";
+for(var i=0;i<this.dataList.length;i++){
+var data = this.dataList[i];
+var obj = getObj(this.idPrefix+data);
+if(obj && obj.checked == true){
+paramValue += this.dataPrefix + data + ",";
+}
+}
+if(paramValue.length > 0){
+paramValue = paramValue.substr(0, paramValue.length - 1);
+}
+setValue(this.param,paramValue);
+},
+bitsParamToDom: function(index){
+this.clearDom();
+var paramValue = getValue(this.param + index);
+var lanBitLen = Math.ceil(parseInt(lan_port_num)/4)*4; //4位的整数倍
+for(var i=0;i<lanBitLen;i++){
+var bitValue = paramValue.substring(i,i+1);
+var objId = this.idPrefix+"ETH"+(i+1);
+if(bitValue == "1"){
+setChecked(objId,true);
+}
+}
+for(var i=lanBitLen;i<lanBitLen+parseInt(wlan_port_num);i++){
+var bitValue = paramValue.substring(i,i+1);
+var objId = this.idPrefix+"WLAN"+(i-lanBitLen+1);
+if(bitValue == "1"){
+setChecked(objId,true);
+}
+}
+},
+domToBitsParam: function(index){
+var paramValue = "";
+var lanBitLen = Math.ceil(parseInt(lan_port_num)/4)*4; //4位的整数倍
+for(var i=0;i<lanBitLen;i++){
+var obj = getObj(this.idPrefix+"ETH"+(i+1));
+if(obj && obj.checked == true){
+paramValue += "1";
+}
+else{
+paramValue += "0";
+}
+}
+for(var i=0;i<parseInt(wlan_port_num);i++){
+var obj = getObj(this.idPrefix+"WLAN"+(i+1));
+if(obj && obj.checked == true){
+paramValue += "1";
+}
+else{
+paramValue += "0";
+}
+}
+setValue(this.param+index,paramValue);
+},
+toggleDisPlay: function(value){
+var trIdPrefix = "<%=trIdPrefix;%>";
+var totalLine = Math.ceil(parseInt(lan_port_num)/4) + parseInt(wlan_card_num);
+for(var i=0;i<totalLine;i++){
+var obj = getObj(trIdPrefix+i);
+if(obj){
+if(value == "show"){
+obj.style.display = "";
+}
+else{
+obj.style.display = "none";
+}
+}
+}
+},
+hide: function(){
+this.toggleDisPlay("hide");
+},
+show: function(){
+this.toggleDisPlay("show");
+}
+}
+</script>

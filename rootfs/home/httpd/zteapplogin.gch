@@ -1,0 +1,39 @@
+<%
+var Username = request("username");
+var Password = request("passwd");
+
+var action = request("apply");
+var randnum = request("randnum");
+
+var result = 1;
+var FP_RESULT, USER_HANDLE;
+USER_HANDLE = create_paralist();
+set_para(USER_HANDLE, "Type",        1);
+set_para(USER_HANDLE, "Enable",      1);
+set_para(USER_HANDLE, "Username", username);
+set_para(USER_HANDLE, "Password", password);
+set_para(USER_HANDLE, "UserRandomNum",  randnum);
+set_para(USER_HANDLE, "Right",       1);
+FP_RESULT = login(USER_HANDLE, "OBJ_LOGIN_ID");
+if ( FP_RESULT != 0 )
+{
+result = 2;
+}
+var FP_OBJNAME = "OBJ_MQTTPORT_ID";
+var AppPort,Enable;
+if ( (action == 0 || action == 1) && result != 2 )
+{
+var FP_HANDLE = create_paralist();
+var ip=get_remote_addr();
+set_para(FP_HANDLE, "AppIp", ip);
+set_para(FP_HANDLE, "Enable", action);
+set_inst(FP_HANDLE, FP_OBJNAME, "IGD");
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD");
+AppPort = get_para(FP_HANDLE,"TCPPort");
+result = get_para(FP_HANDLE,"Enable");
+destroy_paralist(FP_HANDLE);
+}
+="AppPort="+AppPort;
+="result="+result;
+%>

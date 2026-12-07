@@ -1,0 +1,10 @@
+<%
+IMPORT FILE "net_optical_offset_js.gch";
+IMPORT FILE "net_optical_offset_gch.gch";
+%>
+<table id="TestContent"  class="table" width="500px" border="0">
+<tr>
+<td class="td1"><font id="Fnt_RxOffset">&?OLS004;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_RxOffset" name="Frm_RxOffset"> (-21 ~ 21)</td>
+</tr>
+</table>

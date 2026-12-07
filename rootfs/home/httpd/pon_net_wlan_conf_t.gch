@@ -1,0 +1,352 @@
+<%
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+</head>
+<body>
+<%
+IMPORT FILE "wlan_cmc_config.gch";
+IMPORT FILE "pon_net_wlan_conf_js.gch";
+%>
+<style>
+.list_11n {
+height:19px;
+border:1px solid #7F9DB7;
+font-size: 12px;
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+vertical-align:middle;
+text-align:left;
+width:250px;
+}
+</style>
+<div id="t_warn" style="text-align:center;width:480px;display:none;">
+<table width="450px" border="0" class="table">
+<tr id="trFst" style="display:none;">
+<td valign="top" style="width:30px;"><img src="img/info.gif"></td>
+<td height="18" align="left" style="padding-left:10px;" id="tipTdFst"></td>
+</tr>
+</table>
+</div>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1"><font id="Fnt_RadioStatus">&?wlan001;</font></td>
+<td class="td2"><input name="" type="checkbox" value=""id="Frm_RadioStatus"  checked="checked" onclick="Wireless_switch()"/></td>
+</tr>
+<tr style="display:none">
+<td class="td1">&?zcl04;</td>
+<td class="td2"><input name="" type="checkbox" value=""id="Frm_SSIDIsolationEnable"  checked="checked" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DataRates">&?wlan014;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_11n" id="Frm_DataRates" onchange="PageUpdate(id)">
+</select></td>
+</tr>
+<tr id="11n_BandWidth">
+<td class="td1"><font id="Fnt_BandWidth">&?11n001;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_6" id="Frm_BandWidth" onchange="PageUpdate()">
+</select></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Channel">&?wlan015;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Channel" onchange="PageUpdate()">
+</select></td>
+</tr>
+<tr id="11n_SideBand">
+<td class="td1"><font id="Fnt_SideBand">&?11n002;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_SideBand">
+</select></td>
+</tr>
+<tr id="11n_SGIEnabled">
+<td class="td1"><font id="Fnt_SGIEnabled">&?11n003;</font></td>
+<td class="td2">
+<input name="" type="checkbox" value=""id="Frm_SGIEnabled" />
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_SGISelect">
+<option value ="0">400ns</option>
+<option value ="1">800ns</option>
+<option value ="2">1600ns</option>
+<option value ="3">3200ns</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_BeaconInterval">&?wlan021;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="15"  id="Frm_BeaconInterval"/> &?wlan013;</td>
+</tr>
+<tr id="TR_TxRate">
+<td class="td1">&?wlan016;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_TxRate">
+</select></td>
+</tr>
+<tr id="TR_TxPower">
+<td class="td1"><font id="Fnt_TxPower">&?wlan017;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_6" id="Frm_TxPower">
+</select></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_QosType">&?wlan036;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_QosType" onchange="ChangeType()">
+<option value ="Disabled">&?wlan048;</option>
+<option value ="WMM">WMM</option>
+<option value ="SSID">SSID</option>
+</select></td>
+</tr>
+<tr id="TR_Priority0">
+<td class="td1"><font id="Fnt_Priority0">SSID-1的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority0">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr id="TR_Priority1">
+<td class="td1"><font id="Fnt_Priority1">SSID-2的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority1">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr id="TR_Priority2">
+<td class="td1"><font id="Fnt_Priority2">SSID-3的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority2">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr  id="TR_Priority3">
+<td class="td1"><font id="Fnt_Priority3">SSID-4的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority3">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr id="TR_Priority4">
+<td class="td1"><font id="Fnt_Priority4">SSID-5的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority4">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr id="TR_Priority5">
+<td class="td1"><font id="Fnt_Priority5">SSID-6的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority5">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr id="TR_Priority6">
+<td class="td1"><font id="Fnt_Priority6">SSID-7的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority6">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr  id="TR_Priority7">
+<td class="td1"><font id="Fnt_Priority7">SSID-8的优先级</font></td>
+<td class="td2"><select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority7">
+<option value ="7">highest</option>
+<option value ="5">high</option>
+<option value ="3">low</option>
+<option value ="1">lowest</option>
+</select></td>
+</tr>
+<tr style="display:none">
+<td class="td1"><font id="Fnt_RtsCts">&?wlan037;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="15"  id="Frm_RtsCts"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DTIM">&?wlan038;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="15"  id="Frm_DTIM"/></td>
+</tr>
+<tr id="tr_fragment" style="display:none">
+<td class="td1"><font id="Fnt_Fragment">&?wlan039;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="15"  id="Frm_Fragment"/></td>
+</tr>
+<tr id="Ftr_rssiEnable" style="display:none">
+<td id="rssiEnable" class="td1">&?wlan080;</td>
+<td class="td2"><input name="" type="checkbox" value="" checked="checked" id="Frm_rssiEnable"/></td>
+</tr>
+<tr id="Ftr_rssiNum" style="display:none">
+<td class="td1"><font id="rssiNum">&?wlan081;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="15"  id="Frm_rssiNum"/><font id="RssiNum_check">(-100 ~ -60)dBm</font></td>
+</tr>
+</table>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?wlan040;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_SSID_SET" onchange="ESSID_Choose()"/>
+</select></td>
+</tr>
+<tr>
+<td class="td1">&?pdf9;</td>
+<td class="td2"><input name="" type="checkbox" value=""  id="Frm_ESSIDHideEnable"/></td>
+</tr>
+<tr id="ssidenable">
+<td id="ssidname" class="td1">SSID&?vs02;</td>
+<td class="td2"><input name="" type="checkbox" value="" checked="checked" id="Frm_Enable"  onclick="ESSID_Enable()"/></td>
+</tr>
+<tr id="ssidcombine" style="display:none">
+<td id="ssidnamecombine" class="td1">SSID合一</td>
+<td class="td2"><input name="" type="checkbox" value="" id="Frm_SSIDCombine"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_MaxUserNum">&?zcl02;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="32"  id="Frm_MaxUserNum"/><font id="Frm_MaxUserNumInfo">(1 ~ 60)</font></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_ESSID">SSID&?wlan009;</font></td>
+<td class="td2"><span id="ssid_header"></span><input name="" type="text" class="inputId2"  value="" size="20"  id="Frm_ESSID"/> <span id="Frm_SSIDRANGE"></span></td>
+</tr>
+<tr>
+<td class="td1">&?wlan010;</td>
+<td class="td2">
+<select size="1" class="list_11" style="width:205px" id="Frm_Authentication"  onchange="Authentication()">
+<option value="Open System">&?pdf1;</option>
+<option value="Shared Key">&?pdf2;</option>
+<option value="Both">&?pdf3;</option>
+<option value="WPA-PSK">WPA-PSK</option>
+<option value="WPA2-PSK">WPA2-PSK</option>
+<option value="WPA/WPA2-PSK">WPA/WPA2-PSK</option>
+</select>
+</td>
+</tr>
+<tr id="t_wep">
+<td class="td1">WEP&?wlan022;</td>
+<td class="td2">
+<select size="1" class="list_1" id="Frm_BeaconType" onchange="WEP_Key()">
+</select>
+</td>
+</tr>
+</table>
+<table class="table" width="450px" border="0" id="shared" style="display:none">
+<tr>
+<td class="td1">&?wlan023;</td>
+<td class="td2">
+<select size="1" class="list_1" id="Frm_WEPEncryptionLevel" onchange="WEPEncryptionLevel()">
+<option value="104-bit">128bit</option>
+<option value="40-bit">64bit</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1">&?wlan024;</td>
+<td class="td2">
+<select size="1" class="list_5" id="Frm_WEPKeyIndex">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_WEPKey0">&?wlan025;1</font></td>
+<td class="td2"><input type="password" autocomplete="off" class="inputId" id="Frm_WEPKey0"/>
+<img  id="Img_WEPKey0" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_WEPKey1">&?wlan025;2</font></td>
+<td class="td2"><input type="password"  autocomplete="off" class="inputId" id="Frm_WEPKey1"/>
+<img  id="Img_WEPKey1" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_WEPKey2">&?wlan025;3</font></td>
+<td class="td2"><input type="password"  autocomplete="off" class="inputId" id="Frm_WEPKey2"/>
+<img  id="Img_WEPKey2" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_WEPKey3">&?wlan025;4</font></td>
+<td class="td2"><input type="password" autocomplete="off" class="inputId" id="Frm_WEPKey3"/>
+<img  id="Img_WEPKey3" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+</td>
+</tr>
+<tr>
+<td  class="td15" colspan="2">&?wlan026;</td>
+</tr>
+<tr>
+<td  class="td15" colspan="2">&?wlan027;</td>
+</tr>
+</table>
+<table class="table" width="450px" border="0" id="wpa" style="display:none">
+<tr>
+<td class="td1"><font id="Fnt_KeyPassphrase">WPA&?wlan029;</font></td>
+<td class="td2"><input type="password" autocomplete="off" class="inputId" id="Frm_KeyPassphrase"/>
+<img  id="Img_KeyPassphrase" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+&?wlan032;</td>
+</tr>
+<tr style="display:none">
+<td class="td1"><font id="Fnt_WPAGroupRekey">WPA&?wlan030;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_WPAGroupRekey"/> &?wan029;</td>
+</tr>
+<tr>
+<td class="td1">WPA&?wlan031;</td>
+<td class="td2">
+<select name="" size="1" class="list_1" id="Frm_WPAEncryptType">
+<option value="TKIPEncryption">TKIP</option>
+<option value="AESEncryption">AES</option>
+<option selected="selected" value="TKIPandAESEncryption">TKIP+AES</option>
+</select>
+</td>
+</tr>
+</table>
+<table class="table" width="450px" border="0" id="wapi_psk" style="display:none">
+<tr id="Tr_WapiKeyMode">
+<td class="td1"><font id="Fnt_WapiKeyMode">&?cmc_pwa16;</font></td>
+<td class="td2">
+<select name="" size="1" class="list_1" id="Frm_WapiKeyMode" onchange="WapiKeyMode_change()">
+<option value="ASCII">ASCII</option>
+<option value="HEX">HEX</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_WapiKey">
+<td class="td1"><font id="Fnt_WapiKey">&?cmc_pwa17;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_WapiKey"/>
+<span id="sp_ASC">(8 ~ 64 &?cmc_wlan076;)</span>
+<span id="sp_HEX">(16 ~ 62 &?cmc_wlan077;)</span>
+</td>
+</tr>
+</table>
+<table class="table" width="450px" border="0" id="wapi_cert" style="display:none">
+<tr id="Tr_ASIPAddress">
+<td class="td1"><font id="Fnt_ASIPAddress">&?cmc_pwa18;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_ASIPAddress"/></td>
+</tr>
+<tr id="Tr_CERTUpload">
+<td class="td1"><font id="Fnt_CERTUpload">&?cmc_pwa20;</font></td>
+<td class="td2"><input type="button" class="button6" value="&?cmc_pwa21;" id="Frm_CERTUpload" onclick="openUploadWindow()"/></td>
+</tr>
+</table>
+<div id="div4"></div>
+</body>
+</html>

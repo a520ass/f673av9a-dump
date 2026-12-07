@@ -1,0 +1,22 @@
+<%
+IMPORT FILE "manager_Change_PonMode_gch.gch";
+IMPORT FILE "manager_Change_PonMode_js.gch";
+%>
+<table width="450px" border="0" class="table">
+<tbody><tr>
+<td valign="top" style="width:30px;"><img src="img/info.gif"></td>
+<td height="18" align="left" style="padding-left:10px;">&?ChangePon_002;</td>
+</tr></tbody>
+</table>
+<div id="div4"></div>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?ChangePon_001;</td>
+<td class="td2">
+<input name="Frm_Enable" id="Frm_Enable" type="checkbox" value="" /></td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+</table>

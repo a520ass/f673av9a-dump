@@ -1,0 +1,76 @@
+<%
+IMPORT FILE "cmc_FlowRL_gch.gch";
+IMPORT FILE "cmc_net_FlowRL_js.gch";
+%>
+<div class="space_0">
+<div id="note" style="text-align:center;width:480px;">
+<div style="width:30px;float:left;">
+<img src="img/info.gif"/>
+</div>
+<div class="space_0">
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&nbsp;&?FlowRL_011;<br>&nbsp;<span id="noteM">&?FlowRL_012;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&?FlowRL_013;</li>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&nbsp;&?FlowRL_014;<br>&nbsp;&?FlowRL_015;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&?FlowRL_013;</li>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&nbsp;&?FlowRL_016;<br>&nbsp;&?FlowRL_017;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&?FlowRL_013;</li>
+</ul>
+</div>
+</div>
+</div>
+<br/>
+<br/>
+<table id="TestContent"  align="center" class="table" width="450px" border="0">
+<tr>
+<td >&nbsp;</td>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td class="td1">&?FlowRL_001;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_10" id="Frm_UpMode" onchange="UpMode_Choose()"/>
+<option value ="0"></option>
+<option value ="1">&?FlowRL_002;</option>
+<option value ="2">&?FlowRL_003;</option>
+<option value ="3">&?FlowRL_004;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_UpInterface" >&?FlowRL_002;</font></td>
+<td class="td2"><input id="Frm_UpInterface"  name="Frm_UpInterface" type="text" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_UpVlanTag" >&?FlowRL_003;</font></td>
+<td class="td2"><input id="Frm_UpVlanTag"  name="Frm_UpVlanTag" type="text" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_UpIPRange" >&?FlowRL_004;</font></td>
+<td class="td2"><input id="Frm_UpIPRange"  name="Frm_UpIPRange" type="text" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td >&nbsp;</td>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td class="td1">&?FlowRL_007;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_10" id="Frm_DownMode" onchange="DownMode_Choose()"/>
+<option value ="0"></option>
+<option value ="1">&?FlowRL_008;</option>
+<option value ="2">&?FlowRL_009;</option>
+<option value ="3">&?FlowRL_010;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DownInterface" >&?FlowRL_008;</font></td>
+<td class="td2"><input id="Frm_DownInterface"  name="Frm_DownInterface" type="text" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DownVlanTag" >&?FlowRL_009;</font></td>
+<td class="td2"><input id="Frm_DownVlanTag"  name="Frm_DownVlanTag" type="text" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DownIPRange" >&?FlowRL_010;</font></td>
+<td class="td2"><input id="Frm_DownIPRange"  name="Frm_DownIPRange" type="text" value="" class="inputId"/></td>
+</tr>
+</table>

@@ -1,0 +1,54 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "json_parse.gch";
+var PARANUM = 12;
+var PARA[12] =
+{
+"RegisterStatus",
+"ErrorCode",
+"Result",
+"Status",
+"Limit",
+"Times",
+"NeedReboot",
+"ServiceNum",
+"ServiceName",
+"RegMode",
+"ServiceResult",
+"Province"
+};
+var FP_ACTION = request("IF_ACTION");
+var FP_HANDLE;
+if(FP_ACTION == "register")
+{
+if(request("IF_ENCODE") IS NOT NULL)
+{
+var encodePara[2] = {"UserName","temp"};
+requestParaDecode(encodePara,1);
+}
+FP_HANDLE = create_paralist();
+setpara(FP_HANDLE, "UserName");
+setpara(FP_HANDLE, "UserID");
+setpara(FP_HANDLE, "RegMode");
+set_inst(FP_HANDLE, "OBJ_USER_REGISTER", "");
+}
+else if(FP_ACTION == "setpara")
+{
+FP_HANDLE = create_paralist();
+setpara(FP_HANDLE, "Province");
+set_inst(FP_HANDLE, "OBJ_CTUSERINFO_ID", "");
+}
+if(getenv("VID")=="GE"){
+set_contenttype("json");
+var jsonStr = "";
+jsonStr = addJsonPara("Inst", "IGD");
+jsonStr += addJsonPara("InternetWanStat", getenv("InternetWanStat"));
+jsonStr += getJsonInstPara(NULL, "OBJ_USER_REGISTER", "IGD", PARA, PARANUM);
+var devJson = addJsonNode("ParamList", jsonStr);
+outputJson(devJson);
+}
+else{
+var devXML = getSIXML("OBJ_USER_REGISTER", PARA, PARANUM);
+outputXML(devXML);
+}
+%>

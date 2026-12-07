@@ -1,0 +1,51 @@
+<%
+IMPORT FILE "common_gch.gch";
+var WLAN_OBJNAME = "OBJ_WLANPOWER_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 2;
+var FP_IDENTITY     = "";
+var PARA[2]         =
+{
+"TxPower",
+"ZTE"
+};
+var FP_ERRORSTR = "SUCC";
+var FP_HANDLE;
+var FP_ACTION = request("IF_ACTION");
+create_form_start("fSubmit", "");
+createSubmitHidden(FP_MULTIDISPLAY, PARA, FP_PARANUM, "");
+if (FP_ACTION == "apply")
+{
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+setpara(FP_HANDLE, PARA[i]);
+}
+FP_IDENTITY = set_inst(FP_HANDLE, WLAN_OBJNAME, "IGD.LD1.WLAN1");
+if ("1" == getenv("Is5GOnline"))
+{
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+setpara(FP_HANDLE, PARA[i]);
+}
+FP_IDENTITY = set_inst(FP_HANDLE, WLAN_OBJNAME, "IGD.LD1.WLAN5");
+}
+}
+if (FP_MULTIDISPLAY == 0)
+{
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, WLAN_OBJNAME, "IGD.LD1.WLAN1");
+var power = get_para(FP_HANDLE, PARA[0]);
+if (("1" == getenv("Is5GOnline")) && (power == "20%"))
+{
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, WLAN_OBJNAME, "IGD.LD1.WLAN5");
+}
+create_hidden_para(FP_HANDLE, PARA, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+getDisplayInstError(FP_ERRORSTR);
+create_form_end();
+%>

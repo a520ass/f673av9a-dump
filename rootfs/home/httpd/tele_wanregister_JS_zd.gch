@@ -1,0 +1,593 @@
+<!DOCTYPE html PUBLIC "-//W3C\/\/DTD XHTML 1.0 Transitional//EN""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<%
+set_language("langcn.conf");
+var AccessType = getenv("curtype");
+var IPAddr = getenv("Br0IPAddr");
+var CountryCode = getenv("CountryCode");
+%>
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/crypto-js.min.js";
+IMPORT FILE "js/jsencrypt.min.js";
+IMPORT FILE "js/code.js";
+%>
+</script>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles_zd.css" TYPE="text/css" />
+<title>终端注册</title>
+<style type="text/css">
+<!--
+body{margin:0 0;font-size:12px;}
+.vertical *{vertical-align:middle;}
+.button_1 {width:60px;height:21px;}
+.div_content {margin: 0 auto; width: 808px; height: 440px; z-index: 8;}
+-->
+</style>
+</head>
+<body onload="pageFresh()">
+<div id="registerbg">
+<div id="registertop">
+<div id="brandlog_zd" style="display: block;"></div>
+<div id="ProductName"><%=getenv("WEBTitle");%></div>
+<div id="registerbody">
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="653">
+<tr>
+<td colspan="2" align="center" valign="top" width="653">
+<form name="fView" id="fView" method="post" onSubmit="return false;">
+<table width="100%" border="0">
+<tr>
+<td height="20" colspan="2" align="right" style="display:block;margin:25px">
+<a href="javascript:back();" name="registerout" id="registerout"><font color="#f2f0f1"><u>返回登录页面</u></font></a>
+</td>
+</tr>
+<tr>
+<td height="50" colspan="2" align="left">
+<font face="宋体" size="4" style="  position:relative; left:65px; top:12px; color:#f2f0f1;"><b>终端注册</b></font>
+</td>
+</tr>
+<!--注册信息填写区域-->
+<tr id="register_date">
+<td  align="center"  colspan="2">
+<table width="500">
+<tr>
+<td align="left"  colspan="2" height="75">
+<p id="NoteMsg" style="position:relative; top:3px; margin-bottom:1px; margin-top:1px;font-size: 10pt;color: #f2f0f1;">
+请插紧光纤并确认光信号灯已处于熄灭状态。
+<br>
+准确输入“Password”，点击“确定”进行注册。
+<br>
+在注册及业务下发过程中（10 分钟内）不要断电、不要拔光纤。
+<br>
+本注册功能仅用于新设备的认证及业务下发，已正常在用设备请勿重新注册。
+</p>
+</td>
+</tr>
+<tr>
+<td id="RegisterNote" align="right"  width="30%" height="55"  style="color:#f2f0f1;font-weight:bold;font-size:11pt">Password：</td>
+<td align="left" width="70%" >
+<input id="usr" type="text"  maxLength="10"  size="12"  name="usr"  style="width:170px; height:20px"><font color="#FF5400" face="黑体"><B> * </B></font>
+</td>
+</tr>
+<tr height="30" colspan="2">
+<td colspan="2" align="center" height="30">
+<input class="button1" type="button" name="submit" id="submit" value="确定" onclick="myDoSubmit()">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input class="button1" type="button" name="cancel" id="cancel" value="重置" onclick="myDoCancel()">
+</div>
+</td>
+</tr>
+<tr>
+<td align="right" height="60">&nbsp;</td>
+<td align="left" ></td>
+</tr>
+</table>
+</td>
+</tr>
+<!--注册进度显示区域-->
+<tr id="progress_bar" style="display:none">
+<td align="center">
+<table>
+<tr>
+<td height="30" colspan="2">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" colspan="2" height="70">
+<table  border="0" cellpadding="0" cellspacing="0" width="500px" height="16px" >
+<tr>
+<td width="500px" align="center" ><div id="num" style="color:#f2f0f1;font-size:13px;font-weight:bold;">1%</div></td>
+</tr>
+<tr>
+<td><div id="out" style="width:500px;height:10px !important;"><div id="step" style="height:10px;"></div></div></td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div>
+<div><font id="ProgressMessage" style="font-size:13px;color:#f2f0f1;font-weight:bold;" id="ftitle"></font></div><br>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="160">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<!--出错信息和成功信息提示区域-->
+<tr id="result_message" style="display:none">
+<td align="center">
+<table width="420px">
+<tr>
+<td height="30" colspan="2">&nbsp;</td>
+</tr>
+<tr id="RegFail">
+<td align="right" height="70"  width="20%" valign="top" >
+<div>
+<img id="ok" src="img/register_ok.gif" style="display:none">
+<img id="no" src="img/register_no.gif" style="display:none">
+<img id="laugh" src="img/laugh.gif" style="display:none">
+<img id="overtime" src="img/overtime.gif" style="display:none">
+&nbsp;&nbsp;
+</div>
+</td>
+<td align="left" width="80%" valign="top" style="padding-top:5px;">
+<div align="center" style="margin:0 auto;"><font id="NoteMessage" style="font-size:14px;color:#f2f0f1;font-weight:bold;" id="ftitle"></font></div>
+</td>
+</tr>
+<tr id="RegSucc" style="display:none">
+<td align="center" colspan="2" height="70">
+<table  border="0" cellpadding="0" cellspacing="0" width="500px" height="16px" >
+<tr>
+<td width="500px" align="center" ><div id="numResult" style="color:#f2f0f1;font-size:13px;font-weight:bold;">1%</div></td>
+</tr>
+<tr>
+<td><div id="outResult" style="width:500px;height:10px;"><div id="stepResult" style="height:10px;"></div></div></td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div>
+<div><font id="ProgressMessageResult" style="font-size:14px;color:#f2f0f1;font-weight:bold;" id="ftitle"></font></div><br>
+</td>
+</tr>
+<tr>
+<td align="center" colspan="2" height="50" valign ="top" >
+<input type="button" class="button1"  value="返回" id="Btn_DoReturn" onclick="myDoReturn()" style="display:none">
+<input type="button" class="button1"  value="关闭页面" id="Btn_DoSure" onclick="myDoSure()" style="display:none">
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="100">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<br>
+</table>
+</form>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div id="greenline1" class="greenline"></div>
+<div id="copyright">
+<div id="copyrightspace"></div>
+<div id="copyrightlog" style="display:block;"></div>
+<div id="copyrighttext">
+
+</div>
+</div>
+<script language = javascript>
+var RegisteringMessage = new Array();
+RegisteringMessage[0]  = new Array(10,"正在注册中，请等待","","");
+RegisteringMessage[1]  = new Array(20,"正在注册OLT","","");
+RegisteringMessage[2]  = new Array(30,"正在获取管理IP","","");
+RegisteringMessage[3]  = new Array(40,"已获得管理IP，正在连接省级数字家庭管理平台","","");
+RegisteringMessage[4]  = new Array(60,"省级数字家庭管理平台正在下发","","业务数据，<br>请勿断电或拔光纤");
+var TotalResultMessage = new Array();
+TotalResultMessage[0]  = new Array(0,"省级数字家庭管理平台业务数据下发成功<br>");
+TotalResultMessage[1]  = new Array(1,"终端内部错误，请稍后再试");
+TotalResultMessage[2]  = new Array(2,"终端注册光信号丢失，请检查光线路的光<br>功率是否正常，终端光模块是否正常。<br>请点击返回，重新注册");
+TotalResultMessage[3]  = new Array(101,"在OLT上注册失败，请检查光信号灯<br>是否处于熄灭状态、Password是否正确");
+TotalResultMessage[4]  = new Array(102,"在OLT上注册失败，请检查光信号灯<br>是否处于熄灭状态、Password是否正确");
+TotalResultMessage[5]  = new Array(201,"到省级数字家庭管理平台的通道不通，<br>请联系客户经理或拨打10086");
+TotalResultMessage[6]  = new Array(301,"在省级数字家庭管理平台上注册失败，正在重试");
+TotalResultMessage[7]  = new Array(302,"终端注册OLT成功，获取管理地址成功，<br>注册省级数字家庭管理平台失败，上层链路正常");
+TotalResultMessage[8]  = new Array(303,"终端注册OLT成功，获取管理地址成功，<br>注册省级数字家庭管理平台失败，上层链路不通");
+TotalResultMessage[9]  = new Array(401,"省级数字家庭管理平台下发业务异常<br>");
+TotalResultMessage[10]  = new Array(402,"省级数字家庭管理平台下发业务异常<br>");
+var ServiceMessage = new Array();
+
+ServiceMessage["INTERNET"]  = new Array("上网");
+ServiceMessage["VOIP"]  = new Array("语音");
+ServiceMessage["IPTV"]  = new Array("IPTV");
+ServiceMessage["OTHER"]  = new Array("其它");
+ServiceMessage["OTT"]  = new Array("OTT");
+var ServiceNames = new Array("INTERNET","VOIP","IPTV","OTHER","OTT");
+var RecievedService = new Array();
+var PercentageModule = new Array(0,39,20,13,10,8,7,6,5,5,4);
+var ChNumber = new Array("","一","二","三","四");
+var ajaxObj    = new AJAXObj();
+var submitFlag = 0;
+var Service    = "";
+var RecievedServiceName = "";
+var RecievedServiceNum  = 0;
+var CountryCode = "<%=CountryCode;%>";
+var g_ServiceNum = 0;
+function pageFresh()
+{
+ajaxObj.post("ajax_user_register.gch", pageUpdate);
+}
+function doRefresh()
+{
+setTimeout("pageFresh()", 4000);
+}
+function parseServiceResult(ServiceName,ServiceResult)
+{
+Service = "";
+RecievedServiceNum = 0;
+var j=0;
+
+var ServiceResultArrs = new Array();
+ServiceResultArrs = ServiceResult.split("+");
+for(var i=0;i<ServiceResultArrs.length;i++)
+{
+if(ServiceResultArrs[i].indexOf(":") < 0)
+{
+continue;
+}
+var resultElements = ServiceResultArrs[i].split(":");
+resultElements[0]=resultElements[0].toUpperCase();
+if(ServiceMessage[resultElements[0]] == undefined)
+{
+continue;
+}
+else
+{
+RecievedService[j] = new Array();
+RecievedService[j][0] = ServiceMessage[resultElements[0]];
+RecievedService[j][1] = resultElements[1];
+RecievedService[j][2] = resultElements[2];
+j++;
+RecievedServiceNum += parseInt(resultElements[1]) + parseInt(resultElements[2]);
+}
+}
+ServiceName = ServiceName.toUpperCase();
+if(ServiceMessage[ServiceName] != undefined )
+Service = ServiceMessage[ServiceName];
+}
+function showRegisteringMessage(RegisterStatus,Result,ServiceNum)
+{
+var i = RegisterStatus - 30;
+var ProgressMessage = RegisteringMessage[0][1];
+var stepNum = RegisteringMessage[0][0];
+RegisteringMessage[4][2] = Service;
+if(i < RegisteringMessage.length)
+{
+stepNum = RegisteringMessage[i][0];
+ProgressMessage = RegisteringMessage[i][1] + RegisteringMessage[i][2] + RegisteringMessage[i][3];
+}
+if(RegisterStatus == 34)
+{
+if(Result != 0)
+{
+stepNum = 50;
+ProgressMessage = "等待省级数字家庭管理平台下发业务数据";
+}
+else
+{
+if(ServiceNum > 10)
+{
+ServiceNum = 10;
+}
+stepNum = stepNum + RecievedServiceNum*PercentageModule[ServiceNum];
+}
+}
+if(stepNum > 99)
+{
+stepNum = 99;
+}
+getObj("ProgressMessage").innerHTML = ProgressMessage;
+getObj("step").style.width = stepNum + "%";
+getObj("num").innerHTML = stepNum + "%";
+}
+function showRegisterResultMessage(ErrorCode,Status,Result,Maxconut,NeedReboot,ServiceNum)
+{
+var ResultMessage = "";
+for(var i=0;i<TotalResultMessage.length;i++)
+{
+if(ErrorCode == TotalResultMessage[i][0])
+{
+ResultMessage = TotalResultMessage[i][1];
+break;
+}
+}
+if(ErrorCode == 0)
+{
+ResultMessage = ResultMessage + serviceResultMessage(ErrorCode,ServiceNum);
+if(NeedReboot)
+{
+ResultMessage = ResultMessage + "<br>网关需要重启，请等待";
+}
+jslEnDisplay("RegSucc","Btn_DoSure");
+jslDiDisplay("RegFail","Btn_DoReturn");
+getObj("ProgressMessageResult").innerHTML = ResultMessage;
+getObj("stepResult").style.width = "100%";
+getObj("numResult").innerHTML = "100%";
+}
+else
+{
+if(Maxconut > 0)
+{
+jslEnDisplay("RegFail","Btn_DoReturn","no");
+jslDiDisplay("RegSucc","Btn_DoSure","ok");
+}
+else
+{
+jslEnDisplay("RegFail","Btn_DoSure","no");
+jslDiDisplay("RegSucc","Btn_DoReturn","ok");
+}
+if(ErrorCode == 301)
+{
+if(Status == 5)
+{
+jslEnDisplay("ok");
+jslDiDisplay("no");
+ResultMessage = "已经注册过<br>且无新的工单要执行";
+}
+}
+if (ErrorCode == 401 || ErrorCode == 402)
+{
+ResultMessage = ResultMessage + serviceResultMessage(ErrorCode,ServiceNum);
+}
+getObj("NoteMessage").innerHTML = ResultMessage;
+}
+}
+function serviceResultMessage(ErrorCode,ServiceNum)
+{
+var ResultMessage = "";
+for (var i=0;i<RecievedService.length;i++)
+{
+if (RecievedService[i][1] == 1 && RecievedService[i][2] == 0)
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发成功<br>";
+}
+else if (RecievedService[i][1] > 1 && RecievedService[i][2] == 0)
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发成功(" + RecievedService[i][1] + "次)<br>";
+}
+else if (RecievedService[i][1] == 0 && RecievedService[i][2] == 1)
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发失败<br>";
+}
+else if (RecievedService[i][1] == 0 && RecievedService[i][2] > 1)
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发失败(" + RecievedService[i][2]+ "次)<br>";
+}
+else if (RecievedService[i][1] >= 1 && RecievedService[i][2] >= 1)
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发成功(" + RecievedService[i][1]+ "次)，失败("+ RecievedService[i][2]+ "次)<br>";
+}
+else
+{
+ResultMessage = ResultMessage + RecievedService[i][0] + "业务下发失败<br>";
+}
+}
+ResultMessage = ResultMessage + "实际下发" + RecievedServiceNum + "个业务";
+if(CountryCode != "406")
+ResultMessage = ResultMessage + "，应该下发" + ServiceNum + "个业务";
+if(ErrorCode > 0)
+{
+ResultMessage = ResultMessage + "<br>请联系客户经理或拨打10086";
+}
+RecievedService.splice(0,RecievedService.length);
+return ResultMessage;
+}
+function showOverLimitMessage(submitFlag,Status)
+{
+var NoteMessage = "超过最大注册次数！很抱歉，暂时无法注<br>册，请致电客服热线10086号，协助解决！";
+jslEnDisplay("RegFail","Btn_DoSure","no");
+jslDiDisplay("RegSucc","Btn_DoReturn","ok");
+getObj("NoteMessage").innerHTML = NoteMessage;
+}
+function showInnerErrorMessage()
+{
+var ErrorMessage = "系统正在初始化，请稍后再试！";
+jslEnDisplay("RegFail","Btn_DoSure","no");
+jslDiDisplay("RegSucc","Btn_DoReturn","ok");
+getObj("NoteMessage").innerHTML = ResultMessage;
+}
+function pageUpdate()
+{
+if ( ajaxObj.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObj.getStatus())
+{
+var xmlDoc2 = new XMLDocObj(ajaxObj.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+ShowErrorForCom(null, null, "&?error_167;");
+}
+else
+{
+progressDate(xmlDoc2);
+}
+}
+else
+{
+
+}
+}
+}
+function progressDate(xmlDoc)
+{
+var RegisterStatus = 0;
+var ErrorCode      = 0;
+var Status         = 99;
+var Result         = 99;
+var Maxconut       = 0;
+var NeedReboot     = 0;
+var ServiceName    = "";
+var ServiceNum     = 0;
+if (xmlDoc.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+if(submitFlag)
+{
+doRefresh();
+}
+}
+else
+{
+RegisterStatus = parseInt( xmlDoc.getXMLNodeValue("RegisterStatus") );
+ErrorCode = parseInt( xmlDoc.getXMLNodeValue("ErrorCode") );
+Status = parseInt( xmlDoc.getXMLNodeValue("Status") );
+Result = parseInt( xmlDoc.getXMLNodeValue("Result") );
+Maxconut = parseInt( xmlDoc.getXMLNodeValue("Limit") ) - parseInt( xmlDoc.getXMLNodeValue("Times") );
+NeedReboot = parseInt( xmlDoc.getXMLNodeValue("NeedReboot") );
+ServiceNum = parseInt( xmlDoc.getXMLNodeValue("ServiceNum") );
+ServiceName = xmlDoc.getXMLNodeValue("ServiceName");
+ServiceResult = xmlDoc.getXMLNodeValue("ServiceResult");
+
+if(RegisterStatus > 30)
+{
+doRefresh();
+jslDiDisplay("register_date","result_message");
+jslEnDisplay("progress_bar");
+if(RegisterStatus == 34)
+{
+parseServiceResult(ServiceName,ServiceResult);
+}
+showRegisteringMessage(RegisterStatus,Result,ServiceNum);
+submitFlag = 1;
+}
+
+else if(RegisterStatus == 2)
+{
+if(submitFlag && ErrorCode != 999)
+{
+jslDiDisplay("progress_bar","register_date");
+jslEnDisplay("result_message");
+parseServiceResult(ServiceName,ServiceResult);
+showRegisterResultMessage(ErrorCode,Status,Result,Maxconut,NeedReboot,ServiceNum);
+}
+else
+{
+setValue("usr","");
+jslDiDisplay("result_message","progress_bar");
+jslEnDisplay("register_date");
+jslEnable("submit","cancel","usr");
+}
+}
+
+else if(RegisterStatus == 1)
+{
+if(submitFlag)
+{
+jslDiDisplay("progress_bar","register_date");
+jslEnDisplay("result_message");
+parseServiceResult(ServiceName,ServiceResult);
+showRegisterResultMessage(ErrorCode,Status,Result,Maxconut,NeedReboot,ServiceNum);
+}
+else
+{
+jslDiDisplay("progress_bar","register_date");
+jslEnDisplay("result_message");
+showOverLimitMessage(submitFlag,Status);
+}
+}
+
+else
+{
+showInnerErrorMessage();
+}
+}
+}
+function pswCheck(value)
+{
+var pswLength = value.length;
+if(pswLength > 256)
+return false;
+for(var j = 0 ;j < pswLength; j++)
+{
+var xx = value.charCodeAt(j);
+if (xx > 0 && xx <= 255)
+{
+if(value.charCodeAt(j) == 32)
+{
+return false;
+}
+}
+else
+{
+return false;
+}
+}
+return null;
+}
+function checkValue()
+{
+if( getObj("usr").value == "")
+{
+alert( "错误：输入的Password不能为空，请重新输入。");
+getObj("usr").focus();
+return false;
+}
+if( pswCheck(getObj("usr").value) != null)
+{
+alert( "错误：输入的Password含有非法字符，请重新输入。");
+getObj("usr").focus();
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+jslDisable("submit","cancel","usr");
+setEncodePara();
+ajaxObj.addPostItem("RegMode", "1");
+ajaxObj.addPostItem("UserID", "NULL");
+ajaxObj.addPostItem("UserName", encodeURIComponent(encodeStr(getValue("usr"))));
+ajaxObj.addPostItem("IF_ENCODE", encodeURIComponent(getValue("IF_ENCODE")));
+ajaxObj.addPostItem("IF_ACTION","register");
+ajaxObj.post("ajax_user_register.gch", pageUpdate);
+}
+function myDoSubmit()
+{
+var message = checkValue();
+if(message != true)
+{
+}
+else
+{
+pageSetValue();
+}
+}
+function myDoCancel()
+{
+setValue("usr","");
+}
+function myDoReturn()
+{
+submitFlag = 0;
+RecievedServiceName = "";
+RecievedServiceNum  = 0;
+setValue("usr","");
+jslEnable("submit","cancel","usr");
+jslDiDisplay("result_message","progress_bar");
+jslEnDisplay("register_date");
+}
+function myDoSure()
+{
+window.location.href = 'about:blank ';
+}
+function back()
+{
+var HostIPAddr = "<%=IPAddr;%>";
+HostIPAddr = "http:\/\/"+HostIPAddr+"\/";
+document.location.href=HostIPAddr+"getpage.gch?pid=1001";
+}
+</script>
+</body>
+</html>

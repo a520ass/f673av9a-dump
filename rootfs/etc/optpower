@@ -1,0 +1,31 @@
+#!/bin/sh
+
+echo "0、开启动态调频 ..."
+upgradetest zxfm on
+
+echo "1、无线 ..."
+iwpriv wlan4 set 1T=1
+
+echo "2、打开power save命令 ..."
+switchtst -wphy eth0 0x10 0xb644
+switchtst -wphy eth0 0x11 0x0
+switchtst -wphy eth0 0x10 0xb64c
+switchtst -wphy eth0 0x11 0x0
+
+switchtst -wphy eth1 0x10 0xb644
+switchtst -wphy eth1 0x11 0x0
+switchtst -wphy eth1 0x10 0xb64c
+switchtst -wphy eth1 0x11 0x0
+
+switchtst -wphy eth2 0x10 0xb644
+switchtst -wphy eth2 0x11 0x0
+switchtst -wphy eth2 0x10 0xb64c
+switchtst -wphy eth2 0x11 0x0
+
+switchtst -wphy eth3 0x10 0xb644
+switchtst -wphy eth3 0x11 0x0
+switchtst -wphy eth3 0x10 0xb64c
+switchtst -wphy eth3 0x11 0x0
+
+echo "3、usb20  关闭phy clk..."
+devmem2 0x09000e00 w 0x1

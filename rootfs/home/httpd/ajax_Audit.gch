@@ -1,0 +1,19 @@
+<%
+IMPORT FILE "common_gch.gch";
+var PARANUM = 2;
+var PARA[2] =
+{
+"AuditEnable",
+"zte"
+};
+var FP_ACTION = request("IF_ACTION");
+var FP_HANDLE;
+if(FP_ACTION == "apply")
+{
+FP_HANDLE = create_paralist();
+setpara(FP_HANDLE, "AuditEnable");
+set_inst(FP_HANDLE, "OBJ_Audit_ID", "IGD");
+}
+var devXML = getSIXML("OBJ_Audit_ID", PARA, PARANUM);
+outputXML(devXML);
+%>

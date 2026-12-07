@@ -1,0 +1,23 @@
+<%
+IMPORT FILE "fw_level_attack_gch.gch";
+IMPORT FILE "sec_firewall_conf_js.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td11"><font id="Fnt_IsProtect">&?fico001;</font></td>
+<td class="td2"><input id="Frm_IsProtect" name="Frm_IsProtect" type="checkbox"/></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_PortScan">&?fico012;</font></td>
+<td class="td2"><input id="Frm_PortScan" name="Frm_PortScan" type="checkbox"/></td>
+</tr>
+<tr id="tr_Ipv4Spi" style="display:none">
+<td class="td11"><font id="Fnt_Ipv4Spi">Ipv4Spi</font></td>
+<td class="td2"><input id="Frm_Ipv4Spi" name="Frm_Ipv4Spi" type="checkbox"/></td>
+</tr>
+<tr id="tr_Ipv6Spi" style="display:none">
+<td class="td11"><font id="Fnt_Ipv6Spi">Ipv6Spi</font></td>
+<td class="td2"><input id="Frm_Ipv6Spi" name="Frm_Ipv6Spi" type="checkbox"/></td>
+</tr>
+</table>
+<div id="div4"></div>

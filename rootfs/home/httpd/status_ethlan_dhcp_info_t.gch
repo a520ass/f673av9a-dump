@@ -1,0 +1,115 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "dhcp_hostinfo_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX  = request("IF_INDEX");
+create_form_start("fSubmit", "");
+createHigherHidden(FP_INDEX);
+var FP_ERRORSTR = "SUCC";
+FP_ERRORSTR = hostinfo_func(FP_ACTION,FP_INDEX, FP_ERRORSTR);
+
+create_form_end();
+%>
+<!--html代码开始-->
+<div class="space_0">
+<table id="TestContent1">
+<tr>
+<td witch="410px">&?status_dhcp_001;</td>
+</tr>
+</table>
+</div>
+<div class="space_0">
+<table id="Dhcp_Table"  class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?status_dhcp_002;</td>
+<td>&?dhcp_d006;</td>
+<td>&?wan035;</td>
+<td>&?wan047;</td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<!--html代码结束-->
+<!--js代码开始-->
+<SCRIPT>
+var DHCPHOSTINFO_PARA = new Array(
+"HostName",
+"MACAddr",
+"IPAddr",
+"ExpiredTime"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+showTable();
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IPAddr"+i) == "")
+{
+continue;
+}
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 4;
+objcell.innerHTML= "&?note_008;";
+}
+}
+function addline(index)
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < DHCPHOSTINFO_PARA.length ; i++)
+{
+
+if("ExpiredTime" == DHCPHOSTINFO_PARA[i])
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == -1 )
+{
+newline.insertCell(-1).innerHTML = "&?dhcp_d011;";
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+continue;
+}
+else if ("HostName" == DHCPHOSTINFO_PARA[i])
+{
+var val = getValue(DHCPHOSTINFO_PARA[i]+index);
+newline.insertCell(-1).innerHTML = getInput("hostShow"+index, val,12);
+continue;
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+}
+}
+function getInput(id,value,len)
+{
+return ("<input id=\""+id+"\" class=\"uiNoBorder\"  type=\"text\"  size=\""+len
++"\" value=\""+HTMLEnCode(value)
++"\" readonly>");
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</SCRIPT>
+<!--js代码结束-->

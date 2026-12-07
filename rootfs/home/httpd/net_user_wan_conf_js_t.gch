@@ -1,0 +1,118 @@
+<%
+IMPORT FILE "ethwanctype_gch.gch";
+WANC_TYPE();
+setenv("wanc_type","PPPoE");
+IMPORT FILE "ethwancppp_gch.gch";
+IMPORT FILE "net_user_wan_conf_js_js.gch";
+%>
+<table id="TestContent" class="table" width="450px" border="0">
+<tr id="protol_mode">
+<td class="td1">&?ipv6_wan014;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_protocol">
+<option value="ipv4">IPv4</option>
+<option value="ipv6">IPv6</option>
+<option value="ipv4/v6">IPv4/v6</option>
+</select>
+</td>
+</tr>
+<!--<tr id="IPv4_mode" style="display:none">
+<td class="td1">&?wan004;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_mode" onchange="Change_mode()">
+<option value="IP_Routed">PPPoE</option>
+<option value="PPPoE_Bridged">&?maco009;</option>
+</select>
+</td>
+</tr>-->
+<!--连接名称-->
+<tr>
+<td class="td1">&?wan001;</td>
+<td class="td2" >
+<select size="1" class="list_2" id="Frm_WANCName0" onchange="Change_Link()">
+<option value="-1" >&?cm_wan101;</option>
+<%
+var num = query_list("OBJ_ETHWANC_ID", "IGD");
+var ide[10];
+var key[10];
+var k = 0;
+for(var i = 0; i < num; i++ )
+{
+var identity = query_identity(i);
+var name=query_name(i);
+var type=query_wanctype(i);
+if(type == "pppoe")
+{
+if(strstr(name,0,"INTERNET")!=-1)
+{
+ide[k] = identity;
+key[k] = i;
+k++;
+}
+}
+}
+var PPP_OBJNAME = "OBJ_ETHWANCPPP_ID";
+var FP_INSTNUM = query_list(PPP_OBJNAME, "IGD");
+for(var j = 0; j < k; j++)
+{
+var PPP_HANDLE      = create_paralist();
+get_inst(PPP_HANDLE, PPP_OBJNAME, ide[j]);
+var PPP_WANCName    = get_para(PPP_HANDLE, "WANCName");
+var PPP_TransType   = get_para(PPP_HANDLE, "TransType");
+var PPP_Mode        = get_para(PPP_HANDLE, "IPMode");
+if("PPPoE" == PPP_TransType)
+{
+if(strstr(PPP_WANCName,0,"INTERNET")!=-1)
+{
+%>
+<option value="<%=key[j];%>" ><%=encodeHTML(PPP_WANCName);%></option>
+<%
+}
+}
+destroy_paralist(PPP_HANDLE);
+}
+%>
+</select></td>
+</tr>
+<!--业务模式-->
+<tr id="TR_StrServList">
+<td class="td1">&?wan060;</td>
+<td class="td2">
+<select size="1" class="list_2" id="Frm_ServList" >
+<option value="1">INTERNET</option>
+<option value="2">TR069</option>
+<option value="3">TR069,INTERNET</option>
+<option value="4">VOIP</option>
+<option value="5">VOIP,INTERNET</option>
+<option value="6">TR069,VOIP</option>
+<option value="7">TR069,VOIP,INTERNET</option>
+<option value="8">Other</option>
+</select></td>
+</tr>
+<!--VLAN模式-->
+<tr id="TR_WanMode">
+<td class="td1">&?e8_wan097;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_WanMode" onchange="Change_WanMode()">
+<option value="2">&?e8_qos_b015;</option>
+<option value="0">&?e8_qos_b013;</option>
+<option value="1">&?e8_qos_b014;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_WanVlan">
+<td class="td1"><font id="Fnt_WanVlan">&?wan065;</font></td>
+<td class="td2"><input name="Frm_WanVlan" type="text" id="Frm_WanVlan" value="" class="inputId" /></td>
+</tr>
+<!--用户名和密码-->
+<tr id="TR_UserName">
+<td class="td1"><font id="Fnt_UserName">&?wan019;</font></td>
+<td class="td2"><input type="text" id="Frm_UserName" value="" class="inputId"/></td>
+</tr>
+<tr id="TR_Password">
+<td class="td1"><font id="Fnt_Password">&?va02;</font></td>
+<td class="td2"><input type="password" id="Frm_Password" value="" class="inputId" autocomplete="off" /></td>
+</tr>
+</table>
+<div id="div4">
+</div>

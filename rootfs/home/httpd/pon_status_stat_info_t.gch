@@ -1,0 +1,11 @@
+<%
+var AccessType = getenv("AccessType");
+if(AccessType == "EPON")
+{
+IMPORT FILE "epon_status_stat_info_t.gch";
+}
+else
+{
+IMPORT FILE "gpon_status_stat_info_t.gch";
+}
+%>

@@ -1,0 +1,24 @@
+<%
+
+var redirect_script = getenv("REDIRECT_SCRIPT");
+if (redirect_script IS NOT NULL
+&& redirect_script != "N/A"
+&& redirect_script != ""
+&& redirect_script != "index.gch")
+{
+var exefile = check_exe_file(redirect_script);
+if (exefile != "NULL")
+{
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+header("Content-Security-Policy: default-src 'self' 'unsafe-inline' 'unsafe-eval'");
+IMPORT FILE exefile;
+}
+else
+{
+header("HTTP/1.1 404 Not Found");
+IMPORT FILE "404.gch";
+}
+}
+%>

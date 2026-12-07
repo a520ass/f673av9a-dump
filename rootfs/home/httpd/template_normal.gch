@@ -1,0 +1,679 @@
+<%
+IMPORT FILE "pageinfo_func.gch";
+IMPORT FILE "auth/api.gch";
+var is_login = 1;
+var sess_id = auth_sessid();
+session_start(sess_id, -1);
+auth_env_sync();
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=&?LANG;" />
+<title><%=getenv("WEBTitle");%></title>
+<%
+var language = "";
+var lang_img;
+language = getenv("gw_lang");
+if (language == "English")
+{
+set_language("langen.conf");
+lang_img = "img/chinese_1.gif";
+}
+else
+{
+set_language("langcn.conf");
+lang_img = "img/English_1.gif";
+}
+var menu011 = load_string("menu011");
+var path001 = load_string("path001");
+var path002 = load_string("path002");
+var ZTE     = load_string("ZTE");
+var ErrRep  = load_string("ErrRep");
+var btn001  = load_string("btn001");
+var btn002  = load_string("btn002");
+var btn003  = load_string("btn003");
+var btn004  = load_string("btn004");
+var btn005  = load_string("btn005");
+var btn006  = load_string("btn006");
+var btn013  = load_string("btn013");
+var subm_001   = load_string("subm_001");
+var item_038   = load_string("item_038");
+var item_014   = load_string("item_014");
+var item_039   = load_string("item_039");
+var item_060   = load_string("item_060");
+var note_003   = load_string("note_003");
+var cmret_001  = load_string("cmret_001");
+var NotRep     = load_string("NotRep");
+var menu006    = load_string("menu006");
+var csslang    = load_string("csslang");
+var nextpage = raw_request("nextpage");
+if(nextpage == "" || nextpage IS NULL)
+{
+if ( "212" == getenv("CountryCode"))
+{
+nextpage = "status_dev_info_t_fj.gch";
+}
+else
+{
+nextpage = "status_dev_info_t.gch";
+}
+}
+IMPORT FILE "dmenu_func.gch";
+if ( 0 == chkPageDisp(nextpage) )
+{
+is_login = 0;
+}
+else
+{
+session_set("nextpage", nextpage);
+setenv("nextpage", nextpage);
+}
+if ( "Y" == get_config("TR069CertChain") )
+{
+set_menu_info("ssmTR069Basic", "helpTag", "chipv6_0061");
+}
+%>
+<style>
+<%
+IMPORT FILE "&?css2path;";
+IMPORT FILE csslang;
+var session_token = get_csrf_session_token();
+session_set("encode", session_token);
+%>
+</style>
+<SCRIPT LANGUAGE="javascript">
+var g_errorInfo = "<%=ErrRep;%>";
+var timeid;
+<%
+if(is_scan())
+{
+%>
+if(top != self)
+{
+top.location = self.location;
+}
+<%
+}
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu.js";
+IMPORT FILE "js/events.js";
+if(is_login == 0)
+{
+auth_logout();
+%>
+top.location.href = "/";
+<%
+}
+setenv("request/callback", "relogin()");
+IMPORT FILE "auth/timeout_ctl_js.gch";
+%>
+function relogin()
+{
+if ("<%=getenv("AlertDisable");%>" == 1)
+{
+document.ftonote.submit();
+}
+else
+{
+alert("<%=note_003;%>");
+setValue("logout",1);
+document.flogout.submit();
+}
+}
+function onClickLogout()
+{
+setValue("logout",1);
+document.flogout.submit();
+}
+function setenter(e)
+{
+e = window.event?window.event:e;
+if( e == "[object]")
+{
+if (event.keyCode == 13 && event.srcElement.type == "text")
+{
+event.keyCode = 9;
+}
+}
+}
+</SCRIPT>
+</head>
+<!--增加iframe使错误提示框不被不被下拉菜单给遮盖-->
+<body id="htmlBody">
+<div id="myLayer" onmousedown="setinner('hidden')" style="position:absolute; width:185px; height:91px; z-index:9; left: 506px; top: 140px; background: url(img/pop_up.gif) no-repeat; border: 1px none #000000; visibility: hidden;">
+<iframe id="myiframe" style="position: absolute; width: 179px; height: 88px; border: 1px none #000000; z-index: -1; filter:alpha(opacity=0); -moz-opacity:0">
+</iframe>
+<div id="Layer3" style="position:absolute; width:30px; height:10px; z-index:11; left: 34px; top: 9px; font-size: 8pt;">
+<table  width="140" border="0">
+<tr>
+<td><font  class="note" id="errnote">&nbsp;<%=ErrRep;%></font></td>
+</tr>
+</table>
+</div>
+<div id="Layer1" style="position:absolute; width:180px; height:45px; z-index:999; left: 2px; top: 28px;">
+<table width="183" border="0" height="60">
+<tr>
+<td width="183" Height="60px" valign="top">&nbsp;<font id="errmsg" class="notecontent" ></font></td>
+</tr>
+</table>
+</div>
+</div>
+<!--help部分开始-->
+<%
+%>
+<div id="alertFram" align="center" style="position:absolute; width:314px; height:auto; z-index:999; left: 380px; top: 9px; font-size: 9pt; display:none;">
+<div style='width:220px; position: absolute;' align=left id='dragAble' class='dragAble'>
+<div id='helpTextWrapper' style='position: relative'>
+<iframe id="helpiframe" style="position: absolute; width: 100%; display: block; border: 0px 0px; z-index: -1;">
+</iframe>
+<div>
+<table style='width:220px;background-color:#fff; border:1px solid #34627E;' cellpadding='0' cellspacing='0'>
+<tr align='center'>
+<td style='height:26px;width:198px;background:url(img/1x26.gif) repeat-x;'>
+<font align='left' color='#0000'><b>&nbsp;<%=menu006;%></b></font>
+</td>
+<td style="width:22px;">
+<img border="0" style="cursor:pointer;" onclick="hideHelp();" src="img/22x26.gif">
+</td>
+</tr>
+<tr>
+<td colspan='2' height='200px' width='220px' valign='top' align='left' class='word-break-all' style='padding:5px 0 0 10px;'>
+<%=load_string(query_page_info(nextpage, "helpTag"));%>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!--help部分结束-->
+<div id="container">
+<!--first line start-->
+<div class="first_line">
+<ul>
+<li>
+<a id="webTitleNote" class="b text_h2_s">型号：</a>
+</li>
+<li>
+<a class="c text_h2_b"><%=getenv("WEBTitle");%></a>
+</li>
+<li>
+<a class="exit text_h2_b" href="#" onclick="onClickLogout();return false;"><%=menu011;%></a>
+</li>
+</ul>
+</div>
+<!--first line end-->
+<!--content部分开始-->
+<div class="main_content" id="content" style="background:url(../img/content_bg.gif) repeat-y left top;">
+<!--一、二、三级菜单开始-->
+<!--一级菜单-->
+<div class="class1" id="class1">
+</div>
+<!--二级菜单-->
+<div class="class2" id="class2">
+<div class="class2_h2" id="menu0">
+</div>
+<div style="height:14px;"></div>
+<div class="shadow">
+<ul>
+<li><a class="s1" style="background:url(../img/left_bg.gif) repeat left top;"></a></li>
+<li><a class="s2" style="background:url(../img/jiao_bg.gif) no-repeat left top;"></a></li>
+<li><a class="s3" style="background:url(../img/up_bg.gif) repeat-x left top;"></a></li>
+</ul>
+</div>
+</div>
+<!--帮助按钮开始-->
+<div class="help">
+<%
+var helpTag = query_page_info(nextpage, "helpTag");
+var helpInfo = load_string(helpTag);
+%>
+<ul>
+<input name="help_info" type="button" onclick="showHelp('<%=helpInfo;%>', '&?menu006;')" class="help_button" id="help_button" value="&?menu006;"/>
+</ul>
+</div>
+<!--帮助按钮结束-->
+<!--内容开始-->
+<!--导航条开始-->
+<form name="flogout" id="flogout" method="post"  onsubmit="return false;" action="/" target="_top">
+<input type="hidden" name="logout" id="logout" value="" >
+</form>
+<form name="ftonote" id="ftonote" method="post"  onsubmit="return false;" action="/timeout_t.gch" target="_top">
+<input type="hidden" name="logout" id="logout" value="1" >
+</form>
+<!--导航条结束-->
+<div class="main_content text_content">
+<!--三级菜单开始-->
+<div class="class3_div" id="h3_menu">
+</div>
+<div id="e8_div1">
+<%
+if(is_login != 0)
+{
+unsetenv("UPLOAD_ENV");
+IMPORT FILE nextpage;
+}
+%>
+<div class="div4"></div>
+</div>
+<!--内容结束-->
+</div>
+<div class="bottom_div" id="bottom">&nbsp;
+</div>
+<!--content部分结束-->
+<!--bottom部分开始-->
+<div id="bottomx"></div>
+</div>
+<!--bottom部分结束-->
+<input type="hidden" id="IF_UPLOADING" name="IF_UPLOADING" value="<%=getenv("Uploading");%>">
+<script language="javascript">
+<%
+IMPORT FILE "pagefunc_js.gch";
+%>
+text  = "<table class='bottom_table' border='0' cellpadding='0' cellspacing='0'>"
++ "<tbody><tr>"
++ "<td class='bottom_td1'></td>"
++ "<td class='bottom_td2'>"
+<%
+var staFlag = query_page_info(nextpage, "staFlag");
+switch(staFlag)
+{
+case 1:
+case 6:
+%>
++"<input name='Submit' type='button'id='Btn_ReFresh' onclick=pageReFresh()"
++" class='button' value=' <%=btn001;%> ' />&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 3:
+%>
++"<input name='Submit' type='button' id='Btn_Add' onclick=pageAdd()"
++" class='button' value=' <%=btn002;%> ' />"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()"
++" class='button' value=' <%=btn004;%> '>&nbsp;&nbsp;&nbsp;"
++"<input name='Submit' type='button' id='Btn_DoEdit' onclick=pageEdit()"
++" class='button' value=' <%=btn003;%> ' style='display:none'/>"
++"<input name='Submit' type='button' id='Btn_Delete' onclick=pageDel()"
++" class='button' value=' <%=btn006;%> ' style='display:none'/>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 2:
+%>
++"<input name='Submit' type='button' id='Btn_Submit' onclick=pageSubmit()"
++" class='button' value=' <%=btn005;%> ' />&nbsp;"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()"
++" class='button' value=' <%=btn004;%> '>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 7:
+%>
++"<input name='Back' type='button' id='Btn_Back' onclick=pageBack()"
++" class='button' value=' <%=btn013;%> ' />&nbsp;"
+<%
+break;
+case 8:
+%>
++"<input name='Submit' type='button' id='Btn_Back'  onclick=pageBack()"
++" class='button' value=' <%=btn013;%> ' style='display:none'/>"
++"<input name='Submit' type='button' id='Btn_Submit' onclick=pageSubmit()"
++" class='button' value=' <%=btn005;%> ' />"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()"
++" class='button' value=' <%=btn004;%> '>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+default:
+break;
+}
+%>
++"</td>"
++"<td class='bottom_td3'></td></tr></tbody>"
++"</table>";
+getObj("bottom").innerHTML=text;
+meta_menu        = new Array();
+menu_items       = new Array();
+menu_subitems    = new Array();
+<%
+visitMenuTree("initM", nextpage);
+%>
+var selectPage  = "<%=encodeJS(nextpage);%>";
+var selectSupId = "<%=query_page_info(nextpage, "supId");%>";
+function TOPmenuUpdate()
+{
+var TOPmenuText = "<ul><li><a class='big' id='mmstate'>&?menu001;</a></li>";
+var TOPmenuNum = 0;
+var left = 163;
+var width = 107;
+for(var supId in meta_menu)
+{
+TOPmenuNum = TOPmenuNum +1;
+}
+if(TOPmenuNum != 0)
+{
+width = 646/TOPmenuNum + 2;
+}
+for(var supId in meta_menu)
+{
+var styleVal;
+var styleValtemp = "position:absolute;"
++ "z-index:1;"
++ "text-align:center;"
++ "height:25px;"
++ "padding-top:18px;"
++ "cursor:pointer;"
++ "background-color:#0058A8;";
+styleValtemp +=  "left:" + left + "px;" + "width:" + width + "px;";
+left = left + width - 1;
+if( supId != selectSupId )
+{
+styleVal = styleValtemp
++ "background-image: url(\"../img/button_bg_2.gif\");"
++ "background-repeat:repeat-x;"
++ "background-attachment:scroll;"
++ "background-position: left top;"
++ "color: #0058A8;";
+}
+else
+{
+styleVal = styleValtemp
++ "color: #FFFFFF;";
+}
+var TOPmenuTemp = "<li ><font id='"+ supId
++ "' style='" + styleVal
++ "' onclick=\"javascript:openLink('" + meta_menu[supId]['URL'] + "')\">"
++ meta_menu[supId]['langName']
++ "</font></li>";
+TOPmenuText += TOPmenuTemp;
+}
+TOPmenuText += "</ul>"
+getObj("class1").innerHTML= TOPmenuText;
+document.getElementById("mmstate").innerHTML = meta_menu[selectSupId]['langName'];
+}
+function LEFTmenuUpdate()
+{
+var supId = selectSupId;
+text = "<ul>"
++ "<li><a class='left'></a></li>"
++ "<li><span class='rightx text_content'><a name='top'></a>"
++ "&nbsp;|&nbsp;";
+for ( var midId in menu_items[supId] )
+{
+if (midId == "smVoIP" && "<%=getenv("VoIPPots");%>" == 0)
+{
+continue;
+}
+var stat = getMidMenuStat(supId, midId);
+if ( stat == "single" )
+{
+if (menu_items[supId][midId]['page'] == selectPage)
+{
+text = text
++ "<span class='text_h2_s'>"
++ menu_items[supId][midId]['langName']
++ "</span>&nbsp;|&nbsp;";
+}
+else
+{
+text = text
++ "<a class='h2_link' id='"+ midId
++ "' onclick='javascript:openLink(\""
++ menu_items[supId][midId]['URL'] + "\")'>"
++ menu_items[supId][midId]['langName']
++ "</a>&nbsp;|&nbsp;";
+}
+}
+else if ( stat == "closed" )
+{
+text = text
++ "<a class='h2_link' id='"+ midId
++ "' onclick='javascript:openLink(\""
++ menu_items[supId][midId]['URL'] + "\")'>"
++ menu_items[supId][midId]['langName']
++ "</a>&nbsp;|&nbsp;";
+}
+else if ( stat == "open" )
+{
+text = text
++ "<span class='text_h2_s'>"
++ menu_items[supId][midId]['langName']
++ "</span>&nbsp;|&nbsp;";
+var textc3 = "<table class='class3_table' border='0' cellpadding='0' cellspacing='0'>";
+for ( var subId in menu_subitems[supId][midId] )
+{
+var titilflag = 0;
+var titilTMP = "";
+switch(subId)
+{
+case("ssmDHCPSer"):
+{
+titilTMP = "&?template001;";
+titilflag = 1;
+break;
+}
+case("ssmIPV6Ra"):
+{
+titilTMP = "<br>&?template002;";
+titilflag = 1;
+break;
+}
+case("ssmSIPPro"):
+{
+titilTMP = "&?new017;";
+titilflag = 1;
+break;
+}
+case("ssmBasicCon"):
+{
+titilTMP = "<br>&?new018;";
+titilflag = 1;
+break;
+}
+default:
+break;
+}
+if(titilflag == 1)
+{
+textc3 = textc3
++ "<tr class='class3_s'>"
++ "<td>"
++ "<font id='"+subId+"' style='color:rgb(44,80,109)'>"
++ titilTMP
++ "&nbsp;&nbsp;"
++ "</tr>";
+}
+if (menu_subitems[supId][midId][subId]['page'] == selectPage)
+{
+textc3 = textc3
++ "<tr class='class3_s'>"
++ "<td>"
++ "<font id='"+subId+"'>"
++ menu_subitems[supId][midId][subId]['langName']
++ "<img src='img/push.gif'/></font></td>"
++ "</tr>";
+}
+else
+{
+textc3 = textc3
++ "<tr class='class3'>"
++ "<td>"
++ "<a class='class3_space'  id='"+subId+"' onclick=\"javascript:openLink('"
++ menu_subitems[supId][midId][subId]['URL'] + "')\">"
++ menu_subitems[supId][midId][subId]['langName']
++ "</a></td>"
++ "</tr>";
+}
+}
+textc3 += "</table>";
+getObj("h3_menu").innerHTML=textc3;
+}
++"</span></li>"
++"</ul>";
+getObj("menu0").innerHTML=text;
+}
+}
+function menuUpdate()
+{
+TOPmenuUpdate();
+LEFTmenuUpdate();
+}
+function altMenuClass(ele)
+{
+var map = {"h1":"h1 bghover","h1 bghover":"h1","h1_s":"h1_s bghover h1_s_bgfix",
+"h1_s bghover h1_s_bgfix":"h1_s","h2":"h2 bghover","h2 bghover":"h2",
+"h2_s":"h2_s bghover","h2_s bghover":"h2_s","h2_content":"h2_content bghover",
+"h2_content bghover":"h2_content","h3":"h3 bghover",
+"h3 bghover":"h3","class3_s":"class3_s bghover","class3_s bghover":"class3_s"};
+ele.className = map[ele.className] || ele.className;
+}
+function handleRemoveClickEvent()
+{
+if(getObj("myLayer").style.visibility == "visible" || getObj("msgbox") != null || document.body.getAttribute("_doConfirmCancel") == "true")
+{
+return;
+}
+removeAllClick();
+}
+function handleF5Refresh(){
+function shieldRefresh(event){
+var event = event || window.event;
+var keycode = event.keyCode || event.which || event.charCode;
+if(keycode == 116){
+if(event.preventDefault){
+event.preventDefault();
+}else{
+event.keyCode = 0;
+event.returnValue = false;
+}
+}
+}
+document.onkeydown = shieldRefresh;
+top.window.onkeydown = shieldRefresh;
+};
+function myOnLoad()
+{
+menuDisp();
+addEvent(getObj("htmlBody"), "keydown", setenter);
+addEvent(getObj("htmlBody"), "keyup", setinnerHidden);
+addEvent(getObj("htmlBody"), "mousedown", setinnerHidden);
+addEvent(getObj("Btn_Add"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_DoEdit"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_Delete"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_Submit"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_ReFresh"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_Cancel"), "click", handleRemoveClickEvent);
+addEvent(getObj("Btn_Back"), "click", handleRemoveClickEvent);
+handleF5Refresh();
+fnBreakWordAll({word:15,re:'[\\w]'});
+
+
+framedispalay('myiframe');
+<%
+if(staFlag != 1 && staFlag != 0)
+{
+%>
+getObj("myLayer").style.left = "580px";
+getObj("myLayer").style.top  = "137px";
+<%
+if(is_login != 0)
+{
+if (get_config("showerror")=="Y")
+{
+%>
+ShowError();
+<%
+}
+if ("DBSaveTimeout" == getenv("g_systemBusyStatus"))
+{
+unsetenv("g_systemBusyStatus");
+%>
+try
+{
+var clds = parent.document.getElementById("fSubmit").childNodes;
+for (var i=0; i<clds.length; i++)
+{
+var nodeName = clds[i].nodeName;
+if (nodeName.match(/Input/i) != null)
+{
+try
+{
+setValue(clds[i].id, clds[i].value);
+}
+catch(e)
+{
+appendHiddenInput("fSubmit", clds[i].id, clds[i].value);
+}
+}
+}
+}
+catch(e)
+{
+
+}
+<%
+}
+%>
+pageLoad(getURL("<%=encodeJS(nextpage);%>"));
+var newlocation = parseInt(getObj("myLayer").style.top) + 43;
+getObj("myLayer").style.top = newlocation + "px";
+getPageDisabledObj();
+<%
+}
+}
+%>
+}
+
+<%
+session_set("_SESSION_TOKEN", session_token);
+setenv("_SESSION_TOKEN", session_token);
+%>
+function addToken2AllForms()
+{
+function doAddLogic()
+{
+var session_token = "<%=encodeJS(getenv("_SESSION_TOKEN"));%>";
+var forms = document.getElementsByTagName("form");
+for ( var i=0; i<forms.length; i++ )
+{
+var tempform = forms[i];
+var sEnctype = tempform.getAttribute("enctype");
+if ( sEnctype != null &&
+"multipart/form-data" == sEnctype.toLowerCase() )
+{
+continue;
+}
+var tokenInput = document.createElement("input");
+tokenInput.setAttribute("id", "_SESSION_TOKEN");
+tokenInput.setAttribute("name", "_SESSION_TOKEN");
+tokenInput.setAttribute("type", "hidden");
+tokenInput.setAttribute("value", session_token);
+tempform.appendChild(tokenInput);
+}
+}
+if( window.onload == null )
+{
+window.onload=function(){
+doAddLogic();
+myOnLoad();
+}
+}
+else
+{
+var tempfunction = window.onload;
+window.onload=function(){
+tempfunction();
+doAddLogic();
+myOnLoad();
+}
+}
+}
+addToken2AllForms();
+</script>
+</body>
+</html>

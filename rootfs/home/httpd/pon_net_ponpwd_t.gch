@@ -1,0 +1,31 @@
+<%
+IMPORT FILE "pon_pwd_conf_gch.gch";
+IMPORT FILE "pon_net_ponpwd_js.gch";
+%>
+<div class="space_0">
+<table id="ponloid"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td class="td1"><font id="Fnt_PonPwd">&?ponloid0012;</font></td>
+<td class="td2"><input name="Frm_PonPwd" id="Frm_PonPwd" type="password" value="" class="inputId" autocomplete="off" />
+<img id="Img_KeyPassphrase" src="img/sleeping.gif" style="vertical-align:middle" onclick="changeinputtype(this)">
+</td>
+</tr>
+<tr>
+<td class="td1">&nbsp;</td>
+<td class="td2">&nbsp;</td>
+</tr>
+<%
+if(getenv("CountryCode") == "423" && getenv("Right")=="1")
+{
+%>
+<tr>
+<td style="height: 24px; text-align: center;" colspan="2">
+<input class="button2" id="reg"  value="Éè±¸×¢²á"  onclick="gotoRegPage()" type="button">
+</td>
+</tr>
+<%
+}
+%>
+</table>
+</div>

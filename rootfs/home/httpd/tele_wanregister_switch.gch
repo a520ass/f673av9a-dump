@@ -1,0 +1,27 @@
+<%
+var RegisterPageLangType = getenv("RegisterPageLangType");
+if("SC" == RegisterPageLangType)
+{
+IMPORT FILE "tele_wanregister_sc.gch";
+}
+else if("GD" == RegisterPageLangType)
+{
+IMPORT FILE "tele_wanregister_gd.gch";
+}
+else if ("CQ" == RegisterPageLangType)
+{
+IMPORT FILE "tele_wanregister_cq.gch";
+}
+else if ("FJ" == RegisterPageLangType)
+{
+IMPORT FILE "tele_wanregister_fj.gch";
+}
+else if("LC" == RegisterPageLangType)
+{
+IMPORT FILE "tele_wanregister_lc.gch";
+}
+else
+{
+IMPORT FILE "tele_wanregister.gch";
+}
+%>

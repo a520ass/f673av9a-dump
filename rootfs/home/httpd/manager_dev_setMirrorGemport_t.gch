@@ -1,0 +1,54 @@
+<%
+IMPORT FILE "port_info.gch";
+%>
+<table class="table" width="450px" border="0" cellspacing="0" cellpadding="0" height = "30">
+<tr>
+<td class="td1">&?portmirror004;&nbsp;&nbsp;&nbsp;</td>
+<td class="td2">&?portmirror005;</td>
+</tr>
+<tr>
+<td class="td1">
+<input type="radio" name="sourceport" id="sourceport0" value="IGD.WD1.WCD1" >PON &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</td>
+<td class="td2">
+</td>
+</tr>
+<%
+for(var i=0; i<lan_port_num; i++)
+{
+%>
+<tr>
+<td class="td1">
+<input type="radio" name="sourceport" id="sourceport<%=i+1;%>" value="LAN<%=i+1;%>"><%=PortName[i];%>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</td>
+<td class="td2">
+<input type="radio" name="destport" id="destport<%=i+1;%>" value="LAN<%=i+1;%>"><%=PortName[i];%>
+</td>
+</tr>
+<%
+}
+var AccessType = getenv("AccessType");
+if(AccessType == "GPON")
+{
+var FP_OBJNAME = "OBJ_GPON_GEMPORTSTAT_ID";
+var gemportnum = query_list(FP_OBJNAME, "IGD");
+for(var i=0; i<gemportnum; i++)
+{
+var FP_HANDLE = create_paralist();
+var FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+var GemPortId = get_para(FP_HANDLE, "GemPortId");
+%>
+<tr>
+<td class="td1">
+<input type="radio" name="sourceport" id="sourceport<%=i+1;%>" value="GEMPORT<%=GemPortId;%>">GEMPORT<%=i+1;%>&nbsp;&nbsp;&nbsp;
+</td>
+<td class="td2">
+</td>
+</tr>
+<%
+destroy_paralist(FP_HANDLE);
+}
+}
+%>
+</table>

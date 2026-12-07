@@ -1,0 +1,27 @@
+<%
+IMPORT FILE "registerLang.gch";
+IMPORT FILE "pageinfo_func.gch";
+var e8_register_036 = getRegisterLang("e8_register_036");
+var RegisterPageLangType = getenv("RegisterPageLangType");
+%>
+<HTML>
+<HEAD><TITLE>Please wait ...</TITLE>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<%
+if (RegisterPageLangType == "GD")
+{
+%>
+<meta http-equiv="refresh" content="3;url=/register.gch">
+<%
+}
+else
+{
+}
+%>
+</HEAD>
+<BODY>
+<CENTER><H1><%=e8_register_036;%></H1></CENTER>
+</BODY>
+</HTML>

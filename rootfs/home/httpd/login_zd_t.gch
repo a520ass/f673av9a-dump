@@ -1,0 +1,352 @@
+<%
+var login_err_msg       = getenv("request/login_err_msg");
+var is_login_blocked    = getenv("request/is_login_blocked");
+var login_monotonic_id  = getenv("request/login_monotonic_id");
+var language            = getenv("request/language");
+var langclass           = getenv("request/langclass");
+var styleback           = getenv("request/styleback");
+var handle_coucode = create_paralist();
+get_inst(handle_coucode, "OBJ_PON_VERSION_SWITCH_ID", "");
+var CurrentVersion = get_para(handle_coucode, "CountryCode");
+destroy_paralist(handle_coucode);
+var DISTRICT_OBJNAME = "OBJ_PROCFG_ID";
+var DISTRICT_IDENTITY = "IGD";
+var DISTRICT_HANDLE = create_paralist();
+get_inst(DISTRICT_HANDLE, DISTRICT_OBJNAME, DISTRICT_IDENTITY);
+var district_num = get_para(DISTRICT_HANDLE, "RegisterPageLangType");
+destroy_paralist(DISTRICT_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_USER_REGISTER", "");
+var userName = get_para(FP_HANDLE, "UserName");
+var result = get_para(FP_HANDLE, "Result");
+var status = get_para(FP_HANDLE, "Status");
+destroy_paralist(FP_HANDLE);
+var WANType_HANDLE = create_paralist();
+var INSTNUM = query_list("OBJ_CurUpType_ID", "IGD");
+var WANType_IDENTITY = "";
+if (INSTNUM == 1)
+{
+var identity = query_identity(0);
+if (identity != "")
+{
+WANType_IDENTITY = identity + ".WDCommCfg";
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+get_inst(WANType_HANDLE, "OBJ_CurUpType_ID", WANType_IDENTITY);
+var curtype = get_para(WANType_HANDLE, "WANAccessType");
+destroy_paralist(WANType_HANDLE);
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+var upload_login_flag = getenv("UPLOAD_LOGIN");
+unsetenv("UPLOAD_LOGIN");
+IMPORT FILE  "auth/api.gch";
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=&?LANG;" />
+<title><%=getenv("WEBTitle");%></title>
+<LINK REL="stylesheet" HREF="css/login_zd.css" TYPE="text/css" />
+<LINK REL="stylesheet" HREF="&?csslang;" TYPE="text/css" />
+<script src="js/sha256.min.js" type="text/javascript"></script>
+<script>
+<%
+if(is_scan())
+{
+%>
+if(top != self)
+{
+top.location = self.location;
+}
+<%
+}
+%>
+<%
+if (upload_login_flag == "1")
+{
+%>
+top.location.href = "/";
+<%
+}
+%>
+function getObj(id)
+{
+return(document.getElementById(id));
+}
+var SetTFlag = 0;
+var maxtime;
+var interval;
+var loginFormAttrs = {name:"fLogin",id:"fLogin",method:"post"};
+var tokenInputAttrs = {type:"hidden",name:"Frm_Logintoken",id:"Frm_Logintoken"};
+var checkTokenInputAttrs = {type:"hidden",name:"Frm_Loginchecktoken",id:"Frm_Loginchecktoken"};
+var rightInputAttrs = {type:"hidden",name:"Right",id:"Right"};
+var nameInputAttrs = {type:"hidden",name:"Username",id:"UserNM"};
+var randomInputAttrs = {type:"hidden",name:"UserRandomNum",id:"UserRandomNum"};
+var pwInputAttrs = {type:"hidden",name:"Password",id:"UserPW"};
+var actionInputAttrs = {type:"hidden",name:"action",id:"action",value:"login"};
+var allInputsAttrs = new Array(tokenInputAttrs,checkTokenInputAttrs,rightInputAttrs,nameInputAttrs,randomInputAttrs,pwInputAttrs,actionInputAttrs);
+function createElement(element,attrs)
+{
+var newElement = document.createElement(element);
+for(attrName in attrs)
+{
+newElement.setAttribute(attrName,attrs[attrName]);
+}
+return newElement;
+}
+function createInputsToForm(formElement,inputsAttrs)
+{
+for(var i = 0; i < inputsAttrs.length; i++)
+{
+formElement.appendChild(createElement("input",inputsAttrs[i]));
+}
+}
+function createFormToBody(formAttr,inputsAttrs)
+{
+var loginForm = createElement("form",formAttr);
+createInputsToForm(loginForm,inputsAttrs)
+document.body.appendChild(loginForm);
+}
+document.onkeydown=keyDownSearch;
+function keyDownSearch(e) {
+
+var theEvent = e || window.event;
+var code = theEvent.keyCode || theEvent.which || theEvent.charCode;
+if (code == 13) {
+dosubmit();
+return false;
+}
+return true;
+}
+function setTime()
+{
+if(window.name>=60 || window.name<0 || window.name=="")
+{
+maxtime = Math.min(60, <%=getenv("errLoginTime");%> + 60 - <%=timestamp();%>);
+}
+else
+{
+maxtime = window.name;
+}
+if(maxtime>=0)
+{
+seconds = maxtime;
+getObj("time").innerHTML=seconds+"&?login005;";
+if (maxtime == 0)
+{
+setDisable();
+SetTFlag =0;
+window.name="";
+if(interval)
+{
+clearInterval(interval);
+interval = 0;
+}
+}
+else
+{
+--maxtime;
+SetTFlag = 1;
+window.name = maxtime;
+}
+}
+}
+function setinner(type)
+{
+if (SetTFlag ==0)
+{
+getObj("myLayer").style.visibility = type ;
+}
+}
+function Transfer_meaning(id,value)
+{
+getObj(id).value=value;
+}
+</script>
+</head>
+<%
+%>
+<body onload = "onFocus();">
+<div id="main_wrapper">
+<div id="loginarea">
+<div id="brandlog_zd" style="display: block;"></div>
+<div id="ProductName" style="text-align:right; height:41px; line-height:63px; margin-left:630px;"><%=getenv("WEBTitle");%></div>
+<div id="logininfo">
+<div id="loginuser" class="contentItemlogin">
+<div class="labelBoxlogin"><span>&?login002;&nbsp;:&nbsp;</span></div>
+<div class="contenboxlogin">
+<input type="text" id="Frm_Username" name="Username" class="logininputcss" />
+</div>
+</div>
+<div id="loginpwd" class="contentItemlogin">
+<div class="labelBoxlogin"><span>&?login003;&nbsp;:&nbsp;</span></div>
+<div class="contenboxlogin">
+<input type="password" id="Frm_Password" name="Password" class="logininputcss" autocomplete="off" />
+</div>
+</div>
+<div id="loginbuttondiv" class="contentItemlogin">
+<div class="labelBoxlogin"></div>
+<div class="contenboxlogin">
+<ul style="list-style-type:none;padding:0;margin:0;">
+<li style="display:inline"><input type="submit"  class="whitebuttonBlueBgcss buttonwidth_237px" id="LoginId" onClick="dosubmit()" value="&?login004;" /></li>
+<%
+if(CurrentVersion != 416 && CurrentVersion != 498 && CurrentVersion != 411 && CurrentVersion != 421)
+{
+%>
+<li style="display:inline"><input type="submit" class="whitebuttonBlueBgcss buttonwidth_237px" id="LoginId1"  onClick="doregister()" value="设备注册" /></li>
+<%
+}
+%>
+</ul>
+</div>
+</div>
+<div id="myLayer" onmousedown="setinner('hidden')" class="contentItemlogin">
+<div class="labelBoxlogin"></div>
+<div class="contenboxlogin">
+<div id="DivErrIcon"></div>
+<div id="DivErrPromt"><font id="errmsg"></font><span id="time"></span></div>
+</div>
+</div>
+<div id="login_qccode" class="icon-qrcode">
+</div>
+</div><!--logininfo 内容结束-->
+</div><!--loginarea 内容结束-->
+<div id="greenline"></div>
+</div><!--main_wrapper 内容结束-->
+</body>
+</html>
+<script>
+<%
+if (login_err_msg != "")
+{
+%>
+getObj("errmsg").innerHTML = "<%=login_err_msg;%>";
+getObj("myLayer").style.visibility = "visible" ;
+<%
+}
+if(is_login_blocked == 1)
+{
+%>
+SetDisabled();
+<%
+}
+else
+{
+%>
+window.name="";
+<%
+}
+%>
+<%
+var login_check_token = get_csrf_session_token();
+setenv("login_check_token",login_check_token);
+%>
+function bridge_route()
+{
+document.location.href="bridge_route.gch";
+}
+function SetDisabled()
+{
+getObj("errmsg").innerHTML = "&?1003;";
+getObj("Frm_Username").disabled = true;
+getObj("Frm_Password").disabled = true;
+getObj("LoginId").disabled = true;
+getObj("myLayer").style.visibility = "visible" ;
+getObj("time").style.display = "" ;
+interval = setInterval("setTime()",1000);
+}
+function setDisable()
+{
+if (SetTFlag == 1)
+{
+getObj("Frm_Username").disabled = false;
+getObj("Frm_Password").disabled = false;
+getObj("LoginId").disabled = false;
+getObj("time").style.display = "none";
+getObj("myLayer").style.visibility = "hidden";
+}
+}
+function dosubmit()
+{
+if (getObj("Frm_Username").value == "")
+{
+getObj("errmsg").innerHTML = "&?1001;";
+getObj("myLayer").style.visibility = "visible" ;
+return;
+}
+else
+{
+getObj("LoginId").disabled = true;
+if(getObj("LoginId1") != null)
+{
+getObj("LoginId1").disabled = true;
+}
+passwordSHA256();
+document.getElementById("UserNM").value = document.getElementById("Frm_Username").value;
+getObj("Frm_Logintoken").value = "<%=login_monotonic_id;%>";
+getObj("Frm_Loginchecktoken").value = "<%=login_check_token;%>";
+document.fLogin.submit();
+}
+}
+function doregister()
+{
+var Status = "<%=status;%>";
+var Result = "<%=result;%>";
+var CurrentVersion = "<%=CurrentVersion;%>";
+if(Status == "0" && Result == "1")
+{
+if(CurrentVersion == 404 || CurrentVersion == 401)  
+{
+alert("该设备已注册成功（LOID：" + "<%=encodeJS(userName);%>" + "），如需重新注册请恢复出厂设置");
+}
+else if(CurrentVersion == 423)
+{
+alert("已注册无需注册");
+}
+else
+{
+alert("已经注册成功、业务下发成功，无需再次注册！");
+}
+}
+else
+{
+top.location.href = "register.gch?fNum=1&isRegister=1";
+}
+}
+function onFocus()
+{
+createFormToBody(loginFormAttrs,allInputsAttrs);
+if( document.getElementById("Frm_Username").disabled == false )
+{
+document.getElementById("Frm_Username").focus();
+}
+<%
+if( "LC" == district_num && getenv("BOOTSTRAP") == "havesend" )
+{
+%>
+getObj("LoginId1").disabled = true;
+<%
+}
+%>
+}
+function passwordSHA256()
+{
+var after_Password	=  getObj("Frm_Password").value;
+var before_Password ;
+var pwd_random = Math.round(Math.random()*89999999)+10000000;
+before_Password = sha256(after_Password + pwd_random);
+getObj("UserPW").value = before_Password;
+getObj("UserRandomNum").value = pwd_random;
+}
+</script>

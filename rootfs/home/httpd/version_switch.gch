@@ -1,0 +1,312 @@
+<!DOCTYPE html PUBLIC "-//W3C\/\/DTD XHTML 1.0 Transitional//EN""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312"/>
+<style type="text/css">
+*{
+margin: 0 0 0 0;
+padding: 0;
+}
+.submit_version{
+font: 12px Arial;
+color:#ffffff;
+margin-bottom:4px;
+padding-left: 0px;
+padding-right: 0px;
+border-color:rgb(197, 229, 145);
+border-style:groove;
+background-color:rgba(0, 0, 0, 0);
+background: -moz-linear-gradient(#97e1f7, #08a7cf);
+background: -ms-linear-gradient(#97e1f7, #08a7cf);
+background: -webkit-linear-gradient(#97e1f7, #08a7cf);
+background: linear-gradient(#97e1f7, #08a7cf);
+filter: progid:DXImageTransform.Microsoft.Gradient(startColorstr="#97e1f7", endColorstr="#08a7cf", gradientType="0");
+display:inline-block;
+cursor:pointer;
+width:80px;
+height:35px;
+border-radius:6px;
+border-width:0;
+font-size:14px;
+font-weight:bold;
+}
+.header { font-weight:bold;line-height:18px;margin-bottom:35px;text-align:left;padding-left:80px;
+padding-bottom:20px;height:60px;border-bottom:1px solid #f2f2f2;color:#08a7cf;font-size:26px;line-height:60px;}
+.progress { position:relative;left:10px; background-color:#ededed; width:600px; height:20px;  }
+.progress .progressbar { position:absolute; top:1px; left:1px; width:0%; height:18px; background-color:#97e1f7;}
+.progress .progress-text { position:absolute;top:1px;left:1px; width:600px;height:16px;text-align:center;font-size:12px; }
+.msgtb {
+width:355px;
+height:127px;
+border:2px solid #FDFCF3;
+font:14px Verdana, Geneva, Arial, Helvetica, sans-serif;
+}
+.msgtr1{
+background-color:#DDDDDD;
+padding-left:10px;
+padding-top:2px;
+font-weight:bold;
+}
+.msgtr2{
+background-color:#F1F1F1;
+padding-left:10px;
+padding-right:2px;
+padding-bottom:10px;
+vertical-align:middle;
+}
+.msgtr3{
+background-color:#F1F1F1;
+}
+.msgtr4{
+background-color:#F1F1F1;
+}
+.msgbutton{
+background-color:#F1F1F1;
+width:60px;
+}
+</style>
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+%>
+</script>
+<script language="JavaScript">
+var area="";
+var progressNum = 0;
+var devURL = "ajax_versionSwitch.gch";
+var ajaxObj = new AJAXObj();
+function get_width(){
+return (document.body.clientWidth+document.body.scrollLeft);
+}
+function get_height(){
+return (document.body.clientHeight+document.body.scrollTop);
+}
+function get_left(w){
+var bw=document.body.clientWidth;
+w=parseFloat(w);
+return (bw/2-w/2+document.body.scrollLeft);
+}
+function get_top(h){
+var bh=document.body.clientHeight;
+h=parseFloat(h);
+return (bh/2-h/2+document.body.scrollTop);
+}
+function create_mask(){
+var mask=document.createElement("div");
+mask.id="mask";
+mask.style.position="absolute";
+mask.style.filter="progid:DXImageTransform.Microsoft.Alpha(style=4,opacity=25)";
+mask.style.opacity=0.4;
+mask.style.zIndex=1000;
+document.body.appendChild(mask);
+re_mask();
+}
+function create_msgbox(w,h,t){
+var box=document.createElement("div");
+box.id="msgbox";
+box.style.position="absolute";
+box.style.width=w+"px";
+box.style.height=h+"px";
+box.style.overflow="visible";
+box.innerHTML=t;
+box.style.zIndex=1001;
+document.body.appendChild(box);
+re_pos();
+}
+function re_mask(){
+var mask=document.getElementById("mask");
+if(null==mask)return;
+mask.style.background="black";
+mask.style.top="0px";
+mask.style.left="0px";
+mask.style.width=get_width()+"px";
+mask.style.height=get_height()+"px";
+}
+function re_pos(){
+window.document.onkeydown=showKeyDown;
+var box=document.getElementById("msgbox");
+if(null!=box){
+var w=box.style.width;
+var h=box.style.height;
+box.style.left=get_left(w)+"px";
+box.style.top=get_top(h)+"px";
+}
+}
+function remove_msgbox(){
+var mask=document.getElementById("mask");
+var msgbox=document.getElementById("msgbox");
+if(null==mask&&null==msgbox)return;
+document.body.removeChild(mask);
+document.body.removeChild(msgbox);
+}
+function msgbox(msgJSONData){
+create_mask();
+var temp="<table id=\"Tbl_msgbox\" cellpadding=\"0\" cellspacing=\"0\" class=\"msgtb\">";
+temp+="<tr><td width=\"355\" height=\"22\" class=\"msgtr1\" colspan=2>"+msgJSONData.title+"</td></tr>";
+temp+="<tr><td width=\"30\" height=\"75\" class=\"msgtr2\">&nbsp;<img src=\"img/infomsg.gif\">&nbsp;&nbsp;</td><td width=\"325\" class=\"msgtr2\"><font face=\"宋体\" size=\"2\">"+msgJSONData.content0+"</font><font face=\"宋体\" size=\"3\" style=\"font-weight:bold\" color=\"red\">"+msgJSONData.content1+"</font><font face=\"宋体\" size=\"2\"  >"+msgJSONData.content2+"</font></td>";
+temp+="</tr><tr><td width=\"355\" height=\"22\" align=\"center\" class=\"msgtr3\" colspan=2><input name=\"msgconfirmb\" type=\"button\" class=\"msgbutton\" id=\"msgconfirmb\" value=\"" + msgJSONData.confirmLabel + "\" onclick=\"remove_msgbox();"+msgJSONData.confirmCallback+";\">";
+if("yes"==msgJSONData.cancelDisplay){temp+="&nbsp;&nbsp;<input name=\"msgcancelb\" type=\"button\" class=\"msgbutton\" id=\"msgcancelb\" value=\"" + msgJSONData.cancelLabel + "\" onclick=\"remove_msgbox();\"></td>";}
+temp+="</tr><tr><td class=\"msgtr4\" width=\"355\" height=\"8\" colspan=2></td></tr></table>";
+create_msgbox(400,200,temp);
+if(msgJSONData.focusButtun=="Confirm"){document.getElementById("msgconfirmb").focus();}
+else {document.getElementById("msgcancelb").focus();}
+}
+function showKeyDown(e)
+{
+e=(e)?e:window.event;
+var box=document.getElementById("msgbox");
+if(null!=box)
+{
+if(e.keyCode == 37)
+{
+document.getElementById("msgconfirmb").focus();
+}
+if(e.keyCode == 39)
+{
+document.getElementById("msgcancelb").focus();
+}
+}
+}
+function WaitForAreaApply()
+{
+if ( ajaxObj.getReadyState() == 4 && 200 == ajaxObj.getStatus())
+{
+jslDiDisplay("chooseVersionArea");
+jslEnDisplay("progressArea");
+setTimeout("applyAreaProgress()",1000);
+}
+}
+function getIncreaseNum()
+{
+return parseInt(Math.random()*15) + 6;
+}
+function applyAreaProgress()
+{
+if(progressNum >= 100)
+{
+progressNum = 100;
+getObj("progressbar").style.width = progressNum + "%";
+getObj("progressNum").innerHTML = progressNum + "%";
+top.location.href = "register.gch?fNum=1&isRegister=1";
+return;
+}
+if(progressNum < 100)
+{
+getObj("progressbar").style.width = progressNum + "%";
+getObj("progressNum").innerHTML = progressNum + "%";
+progressNum += getIncreaseNum();
+}
+setTimeout("applyAreaProgress()",1200);
+}
+function msgCallback(area)
+{
+DisableALL();
+ajaxObj.addPostItem("Province", area);
+ajaxObj.addPostItem("IF_ACTION","setpara")
+ajaxObj.post("ajax_user_register.gch", WaitForAreaApply);
+}
+function versionSubmit(obj)
+{
+var showmsg = "您当前选择的地区为  " ;
+var province=obj.value;
+area=obj.name;
+var msgJSONData = {
+title:'注意！',
+content0:'您当前选择的地区为',
+content1: province,
+content2: '，是否确认？<br>省份切换后将无法再修改！',
+confirmLabel:'确定',
+cancelLabel:'取消',
+confirmCallback:'msgCallback(area)',
+cancelDisplay:'yes',
+focusButtun:'Cancel'
+};
+msgbox(msgJSONData);
+}
+function attachEventOnAreaBtn()
+{
+var areaDiv = getObj("versionBtnArea");
+if(window.attachEvent){
+areaDiv.attachEvent("onclick",function(event){
+var e = event || window.event;
+var target= e.target || e.srcElement
+if(target.className != "submit_version"){
+return;
+}
+versionSubmit(target);
+});
+}else{
+areaDiv.addEventListener("click",function(event){
+if(event.target.className != "submit_version"){
+return;
+}
+versionSubmit(event.target);
+});
+}
+}
+function LoadFrame()
+{
+attachEventOnAreaBtn();
+}
+</script>
+</head>
+<body onload=LoadFrame();>
+<div align="center" style="position:relative;width:100%;height:80px;background-color:#97e1f7;">
+</div>
+<div align="center">
+<table width="653" height="400" border="0" align="center" cellpadding="0" cellspacing="0" background="#efefef url(img/bg.gif) no-repeat fixed center">
+<tr>
+<td align="center" width="653" height="400">
+<div id="chooseVersionArea" class="module" align="left" style="width:600px;height:400px;margin-top:40px;">
+<p class="header" style="padding-bottom:20px;height:60px;margin-bottom:33px;border-bottom:1px solid #f2f2f2;color:#08a7cf;font-size:30px;line-height:60px;">请选择所在地区:</p>
+<div id="versionBtnArea" style="width:444px;height:310px;margin:0 auto;">
+<input type="button"  class="submit_version" id="407" name="BEJ" value="北京"/>
+<input type="button"  class="submit_version" id="405" name="SHH" value="上海"/>
+<input type="button"  class="submit_version" id="403" name="TAJ" value="天津"/>
+<input type="button"  class="submit_version" id="406" name="CHQ" value="重庆"/>
+<input type="button"  class="submit_version" id="404" name="ANH" value="安徽"/>
+<input type="button"  class="submit_version" id="412" name="FUJ" value="福建"/>
+<input type="button"  class="submit_version" id="426" name="GAN" value="甘肃"/>
+<input type="button"  class="submit_version" id="410" name="GUD" value="广东"/>
+<input type="button"  class="submit_version" id="424" name="GXI" value="广西"/>
+<input type="button"  class="submit_version" id="420" name="GUI" value="贵州"/>
+<input type="button"  class="submit_version" id="402" name="HAI" value="海南"/>
+<input type="button"  class="submit_version" id="422" name="HEB" value="河北"/>
+<input type="button"  class="submit_version" id="432" name="HEN" value="河南"/>
+<input type="button"  class="submit_version" id="411" name="HUB" value="湖北"/>
+<input type="button"  class="submit_version" id="416" name="HUN" value="湖南"/>
+<input type="button"  class="submit_version" id="430" name="JIL" value="吉林"/>
+<input type="button"  class="submit_version" id="400" name="JSU" value="江苏"/>
+<input type="button"  class="submit_version" id="425" name="JXI" value="江西"/>
+<input type="button"  class="submit_version" id="429" name="LIA" value="辽宁"/>
+<input type="button"  class="submit_version" id="423" name="NXA" value="宁夏"/>
+<input type="button"  class="submit_version" id="427" name="QIH" value="青海"/>
+<input type="button"  class="submit_version" id="409" name="SHD" value="山东"/>
+<input type="button"  class="submit_version" id="421" name="SHX" value="山西"/>
+<input type="button"  class="submit_version" id="415" name="SHA" value="陕西"/>
+<input type="button"  class="submit_version" id="408" name="SCH" value="四川"/>
+<input type="button"  class="submit_version" id="418" name="TIB" value="西藏"/>
+<input type="button"  class="submit_version" id="401" name="XIN" value="新疆"/>
+<input type="button"  class="submit_version" id="417" name="YUN" value="云南"/>
+<input type="button"  class="submit_version" id="414" name="ZHJ" value="浙江"/>
+<input type="button"  class="submit_version" id="419" name="HLJ" value="黑龙江"/>
+<input type="button"  class="submit_version" id="431" name="NMG" value="内蒙古"/>
+</div>
+<a href="/" style="color:#08a7cf;font-size:15px;position:relative;top:-62px;left:450px;">返回&gt;&gt;</a>
+</div>
+<div id="progressArea" class="module" style="display:none;padding-top:200px">
+<div class="progress">
+<div id="progressbar" class="progressbar">
+<div id="progressNum" class="progressNum">0%</div>
+</div>
+</div>
+<p id="redirectText" style="text-align:center; height:200px;font-size:15px;font-weight:bold;padding-top:15px;">正在配置，请稍后。。。</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>

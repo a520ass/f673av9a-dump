@@ -1,0 +1,49 @@
+<script language="javascript">
+var WLAN_PARA=  new Array(
+"TxPower",
+"ZTE"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+if(getValue("TxPower") != "20%")
+{
+setValue("WlanPower_select","1");
+}
+else
+{
+setValue("WlanPower_select","0");
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(WLAN_PARA);
+if(getValue("WlanPower_select")=="1")
+{
+setValue("TxPower","100%");
+}
+else
+{
+setValue("TxPower","20%");
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+</script>

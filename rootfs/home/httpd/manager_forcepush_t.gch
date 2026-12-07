@@ -1,0 +1,25 @@
+<%
+IMPORT FILE "forcepush_gch.gch";
+IMPORT FILE "manager_forcepush_js.gch";
+%>
+<div class="space_0">
+<div id="note" class="notehint">
+<div class="space_0">
+<ul>
+<li id="hint" style="margin-top:5px;text-align:left; margin-left:10px;">&?dev_forcepush1;</li>
+</ul>
+</div>
+</div>
+</div>
+<br>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td3">
+<input id="Closeforcepush" name="Closeforcepush" type="button" class="button3" value="&?dev_forcepush2;"  onClick="CloseforcepushSubmit();"/>
+</td>
+</tr>
+<tr>
+<td colspan="2" height="30px">
+</td>
+</tr>
+</table>

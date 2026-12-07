@@ -1,0 +1,67 @@
+#!/bin/sh
+# add user-defined startup scripts here
+# reg
+
+/sbin/insmod /kmodule/tagparam_mod.ko
+
+/sbin/insmod /kmodule/plat_128s.ko
+/sbin/insmod /kmodule/zx_ponreg.ko
+
+#/sbin/insmod /kmodule/usb_led.ko
+test -e /kmodule/peripheral.ko  && insmod /kmodule/peripheral.ko
+
+
+# tm sdk
+/sbin/insmod /kmodule/tm_128s.ko
+
+/sbin/insmod  /kmodule/ZX279511.ko
+module=`lsmod|awk -F " " '{print $1}'|grep ZX279511`
+if [ -n "$module" ];then
+rmmod ZX279511
+fi
+
+/sbin/insmod  /kmodule/GN25L95.ko
+module=`lsmod|awk -F " " '{print $1}'|grep GN25L95`
+if [ -n "$module" ];then
+rmmod GN25L95
+fi
+
+ifconfig pon up
+ifconfig omci up
+# ethdrv
+#chizi for ethdrv
+/sbin/insmod /kmodule/netdriver.ko
+ifconfig sw up
+
+
+
+# gponmac sdk
+/sbin/insmod /kmodule/zte_gpon_12x_12xs.ko
+
+# gpondrv
+/sbin/insmod /kmodule/gpondrv.ko
+
+# switch 
+/sbin/insmod /kmodule/switch.ko
+
+# optical
+/sbin/insmod /kmodule/optical.ko
+
+# DSP driver
+POTS=`grep 'pots' /proc/capability/portinfo | sed -e 's/pots *: *//g'`
+if [ "$POTS" != "0" ];then
+    /sbin/insmod /kmodule/tdm.ko
+    /sbin/insmod /kmodule/kudp.ko
+    /sbin/insmod /kmodule/voip_codec.ko
+    /sbin/insmod /kmodule/dsp_dev.ko
+fi
+
+ifconfig idm0 up
+ifconfig idm1 up
+
+#ptp driver
+#/sbin/insmod  /kmodule/ptpdrv.ko
+
+#usb redir driver
+test -e /kmodule/redirusb.ko && /sbin/insmod  /kmodule/redirusb.ko
+

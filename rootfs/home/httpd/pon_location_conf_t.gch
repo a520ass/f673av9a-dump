@@ -1,0 +1,173 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_HANDLE1 = create_paralist();
+get_inst(FP_HANDLE1, "OBJ_BULOCATION_ID", "IGD.BULocation1");
+var Longitude1       = get_para(FP_HANDLE1, "Longitude");
+var Latitude1        = get_para(FP_HANDLE1, "Latitude");
+var Elevation1       = get_para(FP_HANDLE1, "Elevation");
+var HorizontalError1 = get_para(FP_HANDLE1, "HorizontalError");
+var VerticalError1   = get_para(FP_HANDLE1, "VerticalError");
+var GISInterface1    = get_para(FP_HANDLE1, "GISInterface");
+var AreaCode1        = get_para(FP_HANDLE1, "AreaCode");
+var TimeStamp1       = get_para(FP_HANDLE1, "TimeStamp");
+var GISDigest1       = get_para(FP_HANDLE1, "GISDigest");
+destroy_paralist(FP_HANDLE1);
+var FP_HANDLE2 = create_paralist();
+get_inst(FP_HANDLE2, "OBJ_BULOCATION_ID", "IGD.BULocation2");
+var Longitude2       = get_para(FP_HANDLE2, "Longitude");
+var Latitude2        = get_para(FP_HANDLE2, "Latitude");
+var Elevation2       = get_para(FP_HANDLE2, "Elevation");
+var HorizontalError2 = get_para(FP_HANDLE2, "HorizontalError");
+var VerticalError2   = get_para(FP_HANDLE2, "VerticalError");
+var GISInterface2    = get_para(FP_HANDLE2, "GISInterface");
+var AreaCode2        = get_para(FP_HANDLE2, "AreaCode");
+var TimeStamp2       = get_para(FP_HANDLE2, "TimeStamp");
+var GISDigest2       = get_para(FP_HANDLE2, "GISDigest");
+destroy_paralist(FP_HANDLE2);
+%>
+<form name="fSubmit" id="fSubmit" method="post" onsubmit="return false;" action="">
+<div class="space_0">
+<table  class="infor" width="400px" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797" id="Table_base">
+<tr class="blue_1" height="28px">
+<td colspan="2">
+<label>
+<font style="font-weight:bold">&?locationInfo_02;</font>
+</label>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_04;</td>
+<td class="tdright" id="f_longitude1"><%=encodeHTML(Longitude1);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_05;</td>
+<td class="tdright" id="f_latitude1"><%=encodeHTML(Latitude1);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_06;</td>
+<td class="tdright"><%=encodeHTML(Elevation1);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_07;</td>
+<td class="tdright"><%=encodeHTML(HorizontalError1);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_08;</td>
+<td class="tdright"><%=encodeHTML(VerticalError1);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_09;</td>
+<td class="tdright"><%=encodeHTML(AreaCode1);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_10;</td>
+<td class="tdright"><%=encodeHTML(TimeStamp1);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_16;</td>
+<td class="tdright"><%=encodeHTML(GISDigest1);%></td>
+</tr>
+</table>
+<br/>
+<table  class="infor" width="400px" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797" id="Table_base">
+<tr class="blue_1" height="28px">
+<td colspan="2">
+<label>
+<font style="font-weight:bold">&?locationInfo_03;</font>
+</label>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_04;</td>
+<td class="tdright" id="f_longitude2"><%=encodeHTML(Longitude2);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_05;</td>
+<td class="tdright" id="f_latitude2"><%=encodeHTML(Latitude2);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_06;</td>
+<td class="tdright"><%=encodeHTML(Elevation2);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_07;</td>
+<td class="tdright"><%=encodeHTML(HorizontalError2);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_08;</td>
+<td class="tdright"><%=encodeHTML(VerticalError2);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_09;</td>
+<td class="tdright"><%=encodeHTML(AreaCode2);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?locationInfo_10;</td>
+<td class="tdright"><%=encodeHTML(TimeStamp2);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?locationInfo_16;</td>
+<td class="tdright"><%=encodeHTML(GISDigest2);%></td>
+</tr>
+</table>
+</div>
+</form>
+<SCRIPT language="javascript">
+function pageLoad(url)
+{
+var sLongitude1      = "";
+var sLatitude1       = "";
+var sLongitude2      = "";
+var sLatitude2       = "";
+var Longitude1       = parseInt(<%=Longitude1;%>) / 100000.0;
+var Latitude1        = parseInt(<%=Latitude1;%>) / 100000.0;
+var Longitude2       = parseInt(<%=Longitude2;%>) / 100000.0;
+var Latitude2        = parseInt(<%=Latitude2;%>) / 100000.0;
+if(Longitude1 >= 0)
+{
+sLongitude1 = "&?locationInfo_11;" + Longitude1 + "&?locationInfo_15;";
+}
+else
+{
+Longitude1 = 0 - Longitude1;
+sLongitude1 = "&?locationInfo_12;" + Longitude1 + "&?locationInfo_15;";
+}
+if(Longitude2 >= 0)
+{
+sLongitude2 = "&?locationInfo_11;" + Longitude2 + "&?locationInfo_15;";
+}
+else
+{
+Longitude2 = 0 - Longitude1;
+sLongitude2 = "&?locationInfo_12;" + Longitude2 + "&?locationInfo_15;";
+}
+if(Latitude1 >= 0)
+{
+sLatitude1 = "&?locationInfo_13;" + Latitude1 + "&?locationInfo_15;";
+}
+else
+{
+Latitude1 = 0 - Latitude1;
+sLatitude1 = "&?locationInfo_14;" + Latitude1 + "&?locationInfo_15;";
+}
+if(Latitude2 >= 0)
+{
+sLatitude2 = "&?locationInfo_13;" + Latitude2 + "&?locationInfo_15;";
+}
+else
+{
+Latitude2 = 0 - Latitude2;
+sLatitude2 = "&?locationInfo_14;" + Latitude2 + "&?locationInfo_15;";
+}
+getObj("f_longitude1").innerHTML = sLongitude1;
+getObj("f_latitude1").innerHTML = sLatitude1;
+getObj("f_longitude2").innerHTML = sLongitude2;
+getObj("f_latitude2").innerHTML = sLatitude2;
+
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+document.getElementById("fSubmit").submit();
+}
+</SCRIPT>

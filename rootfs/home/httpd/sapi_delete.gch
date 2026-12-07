@@ -1,0 +1,270 @@
+<%
+IMPORT FILE "pageinfo_func.gch";
+var webtitle = getDevModeName();
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<title><%=webtitle;%></title>
+<style type="text/css" media="all">
+.login {
+margin-top:7px;
+margin-left:195px;
+width: 70px;
+height:20px;
+}
+.content {
+font-size: 12px
+}
+html, body {
+height: 100%;
+font-size: 12px;
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+}
+.content {
+font-size: 12px;
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+}
+* {
+margin: 0 0 0 0;
+padding: 0;
+}
+#container {
+margin: 0 auto;
+width: 800px;
+text-align: left;
+position: relative;
+height: auto !important;
+height: 100%;
+}
+#head {
+width:800px;
+text-align: right;
+font-size: 20px
+}
+#banner {
+width:800px;
+height:67px;
+}
+#content {
+width:800px;
+padding-bottom:20px;
+min-height: 270px;
+height: auto !important;
+height: 50%;
+border-left:1px solid #f7f7f7;
+border-right:1px solid #f7f7f7;
+}
+#content:after {
+clear: both;
+display: block;
+font: 1px/0px serif;
+content: ".";
+height: 0;
+visibility: hidden;
+}
+#content li {
+list-style:none;
+display:block;
+}
+#bottom {
+width: 800px;
+height: 28px;
+border-left:1px solid #f7f7f7;
+border-right:1px solid #f7f7f7;
+}
+#bottom li {
+list-style:none;
+float:left;
+height: 28px;
+}
+#bottom a {
+display:block;
+height:28px;
+}
+#bottom a.b1 {
+position:absolute;
+left:1px;
+width:156px;
+}
+#bottom a.b2 {
+width:54px;
+margin-right:2px;
+position:absolute;
+left:157px;
+}
+#bottom a.b2 ul {
+text-align:right;
+padding-top:5px;
+}
+#bottom a.b3 {
+width:564px;
+height:28px;
+position:absolute;
+left:211px;
+background-color:#f7f7f7;
+margin-right:2px;
+text-align:right;
+}
+.copyright {height:16px;width:800px; padding-top:10px; border-left:1px solid #B1B1B1; border-right:1px solid #f7f7f7; text-align:center;}
+.bottom_line {background-color:#3F6D8F;height:8px; width:800px;}
+.submit {padding-top:2px;}
+#bottomx {
+width: 100%;
+position: absolute;
+bottom: 0 !important;
+bottom: -1px;
+height: 1px;
+}
+.login_bg { width:800px;height:430px;background-color:#f7f7f7; }
+.login_li_0 { width:100px;height:17px;float:left;text-align:right;padding-top:3px; margin-left:15px;}
+.login_li_3 { width:78px;height:20px;float:left; }
+.login_li_9 { width:130px;height:17px;float:left;text-align:right; margin-left:5px;}
+.login_li_8 { width:220px;height:20px;float:left;padding-left:4px;margin-left:4px; }
+.login_li_7 { width:280px;height:17px;float:left;text-align:left;padding-top:3px;margin-left:8px}
+.login_frame { width:435px;height:160px;position:absolute;top:105px;left:182px; }
+.login_ul_1 { width:435px;height:10px;padding-top:10px;padding-bottom:10px;list-style:none; }
+.login_content { width:435px;height:120px;background-color:#EEEEEE;list-style:none;border:1px solid #3F6D8F; }
+.type{ position:absolute;top:32px;left:580px;font:20px Arial,sans-serif;color:#000000;z-index:999; }
+.text{ width:193px;height:15px;float:left;padding-left:4px;margin-left:1px; }
+.text1{ width:43px;height:15px;float:left;padding-left:4px;margin-left:1px; }
+.text2{ width:136px;height:15px;float:left;padding-left:4px;margin-left:1px; }
+.white {
+background-color:#FFFFFF;
+text-align:center;
+height:25px;
+}
+</style>
+<script language="javascript">
+
+function getObj(id)
+{
+return(document.getElementById(id));
+}
+function setValue(id,value)
+{
+document.getElementById(id).value = value;
+}
+function Transfer_meaning(id,value)
+{
+document.getElementById(id).value=value;
+}
+function jslDisable(id)
+{
+var i;
+var num=jslDisable.arguments.length;
+if(num==0) return;
+for(i=0;i < num; i++)
+{
+document.getElementById(arguments[i]).disabled=true;
+}
+}
+function pageSubmit()
+{
+if ( window.confirm("请确认是否删除本地插件！") == true )
+{
+jslDisable("Btn_Submit");
+setValue("IF_ACTION", "strategy_delete");
+getObj("fSubmit").submit();
+}
+}
+function pageLoad()
+{
+}
+</script>
+<%
+IMPORT FILE "common_gch.gch";
+create_form_start("fSubmit", "");
+createBasicHidden();
+var FP_ACTION = request("IF_ACTION");
+var FP_OBJNAME      = "OBJ_SAPIDELETE_ID";
+if(FP_ACTION == "strategy_delete")
+{
+del_inst(FP_OBJNAME, "delete");
+}
+create_form_end();
+%>
+</head>
+<body>
+<div id="container"  style="background-color:#FFFFFF;">
+<div id="head">
+<div id="banner" style="background-image:url(/img/banner.gif); background-repeat:no-repeat"></div>
+</div>
+<div class="login_bg">
+<!--内容开始-->
+<div class="login_frame">
+<div>
+<ul class="login_ul_1">
+<li class="login_li_3">
+<input name='Submit' type='button' id='Btn_Submit' onclick=pageSubmit()  class='button' style='width:120px;' value='删除本地插件' />
+</li>
+</ul>
+<ul class="login_ul_1">
+<li class="login_li_1">说明:点击"删除本地插件"后，将从线上自动下载最新版本。</li>
+</ul>
+</div>
+</div>
+<!--内容结束-->
+</div>
+<!--bottom部分开始-->
+<div class="content" style="text-align:center;"> Copyright (C) 2018 中国电信 All rights reserved.</div>
+<div class="bottom_line"></div>
+<div id="bottomx"></div>
+<!--bottom部分结束-->
+</div>
+</body>
+<script language="javascript">
+<%
+IMPORT FILE "auth/api.gch";
+var session_token = get_csrf_session_token();
+session_set("_SESSION_TOKEN", session_token);
+setenv("_SESSION_TOKEN", session_token);
+%>
+function addToken2AllForms()
+{
+function doAddLogic()
+{
+var session_token = "<%=encodeJS(session_token);%>";
+var forms = document.getElementsByTagName("form");
+for ( var i=0; i<forms.length; i++ )
+{
+var tempform = forms[i];
+var sEnctype = tempform.getAttribute("enctype");
+if ( sEnctype != null &&
+"multipart/form-data" == sEnctype.toLowerCase() )
+{
+continue;
+}
+var tokenInput = document.createElement("input");
+tokenInput.setAttribute("id", "_SESSION_TOKEN");
+tokenInput.setAttribute("name", "_SESSION_TOKEN");
+tokenInput.setAttribute("type", "hidden");
+tokenInput.setAttribute("value", session_token);
+tempform.appendChild(tokenInput);
+}
+}
+if( window.onload == null )
+{
+window.onload=function(){
+doAddLogic();
+}
+}
+else
+{
+var tempfunction = window.onload;
+window.onload=function(){
+tempfunction();
+doAddLogic();
+}
+}
+}
+addToken2AllForms();
+pageLoad();
+</script>
+</html>

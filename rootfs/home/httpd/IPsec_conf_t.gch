@@ -1,0 +1,253 @@
+<%
+IMPORT FILE "IPsec_conf_js.gch";
+IMPORT FILE "IPsec_conf_gch.gch";
+%>
+<table class="table" width="480px" border="0" id="TABLE_IPSEC">
+<tr id="TR_IPSecName_select">
+<td class="td1"><font id="Fnt_IPSecName_select">&?IPsec_003;</font></td>
+<td class="td2">
+<select size="1" class="list_2" name="IPSecName_select" id="IPSecName_select" onchange="Change_IPSecName()">
+<option value="-1" selected="selected">&?IPsec_004;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecName_text">
+<td class="td1"><font id="Fnt_IPSecName_text">&?IPsec_005;</font></td>
+<td class="td2"><input type="text" name="IPSecName_text" id="IPSecName_text" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecEnable">
+<td class="td1"><font id="Fnt_IPSecEnable">&?IPsec_006;</font></td>
+<td class="td2"><input type="checkbox" name="IPSecEnable" id="IPSecEnable" /></td>
+</tr>
+<tr id="TR_IPSecLowIFID">
+<td class="td1"><font id="Fnt_IPSecLowIFID">&?IPsec_007;</font></td>
+<td class="td2">
+<select size="1" class="list_9" name="IPSecLowIFID" id="IPSecLowIFID"></select>
+</td>
+</tr>
+<tr id="TR_IPSecConnType">
+<td class="td1"><font id="Fnt_IPSecConnType">&?IPsec_008;</font></td>
+<td class="td2">
+<input type="radio" name="IPSecConnType" id="IPSecConnType1" value="Site-to-Site" checked>NET2NET
+<input type="radio" name="IPSecConnType" id="IPSecConnType2" value="PC-to-PC">HOST2HOST
+<input type="radio" name="IPSecConnType" id="IPSecConnType3" value="PC-to-Site">Remote Access
+</td>
+</tr>
+<tr id="TR_IPSecRemotePeer">
+<td class="td1"><font id="Fnt_IPSecRemotePeer">&?IPsec_009;</font></td>
+<td class="td2"><input type="text" name="IPSecRemotePeer" id="IPSecRemotePeer" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecPskPassword">
+<td class="td1"><font id="Fnt_IPSecPskPassword">&?IPsec_010;</font></td>
+<td class="td2"><input type="password" name="IPSecPskPassword" id="IPSecPskPassword" autocomplete="off" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecIKEIDType">
+<td class="td1"><font id="Fnt_IPSecIKEIDType">网关ID类型</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecIKEIDType" id="IPSecIKEIDType" onchange="Change_IPSecIKEIDType()">
+<option value="0">IP地址</option>
+<option value="1">网关名称</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecLeftID" style="display:none">
+<td class="td1"><font id="Fnt_IPSecLeftID">本端网关ID</font></td>
+<td class="td2"><input type="text" name="IPSecLeftID" id="IPSecLeftID" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecRightID" style="display:none">
+<td class="td1"><font id="Fnt_IPSecRightID">对端网关ID</font></td>
+<td class="td2"><input type="text" name="IPSecRightID" id="IPSecRightID" class="inputId" /></td>
+</tr>
+<tr height="10px"></tr>
+<tr id="TR_IPSecLeftSubnet">
+<td class="td1"><font id="Fnt_IPSecLeftSubnet">&?IPsec_011;</font></td>
+<td class="td2"><input type="text" name="IPSecLeftSubnet" id="IPSecLeftSubnet" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecLeftSubnetAdd">
+<td class="td1"></td>
+<td class="td2"><input type="button" name="IPSecLeftSubnetAdd" id="IPSecLeftSubnetAdd" value="添加" onclick="Add_LeftSubnet();" /></td>
+</tr>
+<tr id="TR_IPSecLeftSubnetList">
+<td class="td1"></td>
+<td class="td2">
+<fieldset>
+<legend>源地址/掩码列表</legend>
+<select name="IPSecLeftSubnetList" id="IPSecLeftSubnetList" size="4" style="width:99%;" ondblclick="Remove_LeftSubnet();">
+</select>
+</fieldset>
+</td>
+</tr>
+<tr height="15px"></tr>
+<tr id="TR_IPSecRightSubnet">
+<td class="td1"><font id="Fnt_IPSecRightSubnet">&?IPsec_012;</font></td>
+<td class="td2"><input type="text" name="IPSecRightSubnet" id="IPSecRightSubnet" class="inputId" /></td>
+</tr>
+<tr id="TR_IPSecRightSubnetAdd">
+<td class="td1"></td>
+<td class="td2"><input type="button" name="IPSecRightSubnetAdd" id="IPSecRightSubnetAdd" value="添加" onclick="Add_RightSubnet();" /></td>
+</tr>
+<tr id="TR_IPSecLeftSubnetList">
+<td class="td1"></td>
+<td class="td2">
+<fieldset>
+<legend>源地址/掩码列表</legend>
+<select name="IPSecRightSubnetList" id="IPSecRightSubnetList" size="4" style="width:99%;" ondblclick="Remove_RightSubnet();">
+</select>
+</fieldset>
+</td>
+</tr>
+<tr>
+<td colspan="2"><font style="font-weight:bold">&?IPsec_013;</font></td>
+</tr>
+<tr id="TR_IPSecIKEExchangeMode">
+<td class="td1"><font id="Fnt_IPSecIKEExchangeMode">&?IPsec_015;</font></td>
+<td class="td2">
+<input type="radio" name="IPSecIKEExchangeMode" id="IPSecIKEExchangeMode1" value="Main" checked>&?IPsec_016;
+<input type="radio" name="IPSecIKEExchangeMode" id="IPSecIKEExchangeMode2" value="Aggressive">&?IPsec_017;
+</td>
+</tr>
+<tr id="TR_IPSecIKEaalg1">
+<td class="td1"><font id="Fnt_IPSecIKEaalg1">&?IPsec_018;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecIKEaalg1" id="IPSecIKEaalg1">
+<option value="SHA1">SHA1</option>
+<option value="MD5">MD5</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecIKEealg1">
+<td class="td1"><font id="Fnt_IPSecIKEealg1">&?IPsec_019;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecIKEealg1" id="IPSecIKEealg1">
+<option value="DES">DES</option>
+<option value="3DES">3DES</option>
+<option value="AES128">AES128</option>
+<option value="AES192">AES192</option>
+<option value="AES256">AES256</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecIKEdhgroup1">
+<td class="td1"><font id="Fnt_IPSecIKEdhgroup1">&?IPsec_020;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecIKEdhgroup1" id="IPSecIKEdhgroup1">
+<option value="Group1">Group1</option>
+<option value="Group2">Group2</option>
+<option value="Group5">Group5</option>
+<option value="Group14">Group14</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecIKELifetime">
+<td class="td1"><font id="Fnt_IPSecIKELifetime">&?IPsec_021;</font></td>
+<td class="td2"><input type="text" name="IPSecIKELifetime" id="IPSecIKELifetime" class="inputId" />&?IPsec_039;</td>
+</tr>
+<tr id="TR_IPSecDPDEnable">
+<td class="td1"><font id="Fnt_IPSecDPDEnable">&?IPsec_030;</font></td>
+<td class="td2">
+<input type="radio" name="IPSecDPDEnable" id="IPSecDPDEnable1" onchange="changeDPDEnable('1')" value="1">&?IPsec_031;
+<input type="radio" name="IPSecDPDEnable" id="IPSecDPDEnable2" onchange="changeDPDEnable('0')" value="0" checked>&?IPsec_032;
+</td>
+</tr>
+<tr id="TR_IPSecDPDThreshold" style="display:none">
+<td class="td1"><font id="Fnt_IPSecDPDThreshold">&?IPsec_033;</font></td>
+<td class="td2">
+<input type="text" name="IPSecDPDThreshold" id="IPSecDPDThreshold" class="inputId" />&?IPsec_042;
+</td>
+</tr>
+<tr id="TR_IPSecDPDRetry" style="display:none">
+<td class="td1"><font id="Fnt_IPSecDPDRetry">&?IPsec_034;</font></td>
+<td class="td2">
+<input type="text" name="IPSecDPDRetry" id="IPSecDPDRetry" class="inputId" />&?IPsec_043;
+</td>
+</tr>
+<tr>
+<td colspan="2"><font style="font-weight:bold">&?IPsec_014;</font></td>
+</tr>
+<tr id="TR_IPSecTransformMode">
+<td class="td1"><font id="Fnt_IPSecTransformMode">&?IPsec_022;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecTransformMode" id="IPSecTransformMode" onchange="Change_IPSecTransformMode()">
+<option value="ESP">ESP</option>
+<option value="AH">AH</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecESPaalg1">
+<td class="td1"><font id="Fnt_IPSecESPaalg1">&?IPsec_018;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecESPaalg1" id="IPSecESPaalg1">
+<option value="None">None</option>
+<option value="SHA1">SHA1</option>
+<option value="MD5">MD5</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecESPealg1">
+<td class="td1"><font id="Fnt_IPSecESPealg1">&?IPsec_019;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecESPealg1" id="IPSecESPealg1">
+<option value="Null">Null</option>
+<option value="DES">DES</option>
+<option value="3DES">3DES</option>
+<option value="AES128">AES128</option>
+<option value="AES192">AES192</option>
+<option value="AES256">AES256</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecAHaalg">
+<td class="td1"><font id="Fnt_IPSecAHaalg">AH封装</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecAHaalg" id="IPSecAHaalg">
+<option value="SHA1">AH-SHA1</option>
+<option value="MD5">AH-MD5</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecEncapMode">
+<td class="td1"><font id="Fnt_IPSecEncapMode">&?IPsec_023;</font></td>
+<td class="td2">
+<input type="radio" name="IPSecEncapMode" id="IPSecEncapMode1" value="Tunnel" checked>&?IPsec_024;
+<input type="radio" name="IPSecEncapMode" id="IPSecEncapMode2" value="Transport">&?IPsec_025;
+</td>
+</tr>
+<tr id="TR_IPSecESPdhgroup1">
+<td class="td1"><font id="Fnt_IPSecESPdhgroup1">&?IPsec_026;</font></td>
+<td class="td2">
+<select size="1" class="list_1" name="IPSecESPdhgroup1" id="IPSecESPdhgroup1">
+<option value="None">None</option>
+<option value="Group1">Group1</option>
+<option value="Group2">Group2</option>
+<option value="Group5">Group5</option>
+<option value="Group14">Group14</option>
+</select>
+</td>
+</tr>
+<tr id="TR_IPSecLifet">
+<td class="td1"><font id="Fnt_IPSecLifet">&?IPsec_027;</font></td>
+<td class="td2">
+<tr>
+<td class="td1"><font id="Fnt_IPSecLifetime">&?IPsec_028;</font></td>
+<td class="td2"><input type="text" name="IPSecLifetime" id="IPSecLifetime" class="inputId" />&?IPsec_040;</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_IPSecLifebytes">&?IPsec_029;</font></td>
+<td class="td2"><input type="text" name="IPSecLifebytes" id="IPSecLifebytes" class="inputId" />&?IPsec_041;</td>
+</tr>
+</td>
+</tr>
+<tr id="TR_IPSecLinkMode">
+<td class="td1"><font id="Fnt_IPSecLinkMode">&?IPsec_035;</font></td>
+<td class="td2">
+<input type="radio" name="IPSecLinkMode" id="IPSecLinkMode1" onchange="changeLinkMode('0')" value="0" checked>&?IPsec_036;
+<input type="radio" name="IPSecLinkMode" id="IPSecLinkMode2" onchange="changeLinkMode('1')" value="1">&?IPsec_037;
+</td>
+</tr>
+<tr id="TR_IPSecLinkRetryTime">
+<td class="td1"><font id="Fnt_IPSecLinkRetryTime">&?IPsec_038;</font></td>
+<td class="td2">
+<input type="text" name="IPSecLinkRetryTime" id="IPSecLinkRetryTime" class="inputId" disabled="true" />&?IPsec_044;
+</td>
+</tr>
+</table>

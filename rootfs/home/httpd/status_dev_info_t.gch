@@ -1,0 +1,156 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName    = get_para(FP_HANDLE,"ModelName");
+var SerialNumber = get_para(FP_HANDLE,"SerialNumber");
+var HardwareVer  = get_para(FP_HANDLE,"HardwareVer");
+var SoftwareVer  = get_para(FP_HANDLE,"SoftwareVer");
+var BootVer      = get_para(FP_HANDLE,"BootVer");
+var ManuFacturerOui = get_para(FP_HANDLE,"ManuFacturerOui");
+var DeviceID = "";
+var DeviceType = get_para(FP_HANDLE,"DeviceType");
+var AccessType = get_para(FP_HANDLE,"AccessType");
+if(ManuFacturerOui!="" && SerialNumber=="")
+{
+DeviceID = ManuFacturerOui;
+}
+else if(ManuFacturerOui!="" && SerialNumber!="")
+{
+if(getenv("VID") == "HY")
+{
+DeviceID = ManuFacturerOui+SerialNumber;
+}
+else
+{
+DeviceID = ManuFacturerOui+"-"+SerialNumber;
+}
+}
+else
+{
+}
+var SoftwareVerExtent  = get_para(FP_HANDLE,"SoftwareVerExtent");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_SN_INFO_ID", "");
+var GPONSN  = get_para(FP_HANDLE,"Sn");
+destroy_paralist(FP_HANDLE);
+var regionhtml;
+var CountryCode = getenv("CountryCode");
+if (CountryCode == 0)
+{
+regionhtml = "默认";
+}
+else if (400 <= CountryCode && CountryCode <= 432)
+{
+var CountryCnText[33] = {"江苏","新疆","海南","天津","安徽","上海","重庆","北京","四川","山东","广东","湖北","福建","苏州","浙江","陕西","湖南","云南","西藏","黑龙江","贵州","山西","河北","宁夏","广西","江西","甘肃","青海","西安-咸阳","辽宁","吉林","内蒙","河南"};
+regionhtml = CountryCnText[CountryCode - 400];
+}
+else if (CountryCode == 440)
+{
+regionhtml = "广西";
+}
+else if (CountryCode == 441)
+{
+regionhtml = "江苏";
+}
+else if (CountryCode == 498)
+{
+regionhtml = "通用";
+}
+else if (CountryCode == 620)
+{
+regionhtml = "贵州";
+}
+else if (CountryCode == 503)
+{
+regionhtml = "重庆";
+}
+else
+{
+regionhtml = "";
+}
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" id="TABLE_DEV" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?dein006;</td>
+<td id="Frm_CarrierName" name="Frm_CarrierName" class="tdright">&?dein007;</td>
+</tr>
+<%
+if(getenv("DevInfoEnable") == "1")
+{
+%>
+<tr class="blue_1">
+<td class="tdleft">&?devinfo_001;</td>
+<td id="Frm_ModeType" name="Frm_ModeType" class="tdright"><%=DeviceType;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?devinfo_002;</td>
+<td id="Frm_ModeAccessType" name="Frm_ModeAccessType" class="tdright"><%=AccessType;%>
+</td>
+</tr>
+<%
+}
+%>
+<tr class="blue_1">
+<td class="tdleft">&?dein001;</td>
+<td id="Frm_ModelName" name="Frm_ModelName" class="tdright"><%=encodeHTML(ModelName);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dein002;</td>
+<td id="Frm_SerialNumber" name="Frm_SerialNumber" class="tdright" style="word-break:break-all"><%=encodeHTML(DeviceID);%>
+</td>
+</tr>
+<tr style="display:none" class="white_1" id="tr_GponSN">
+<td class="tdleft">&?dein015;</td>
+<td id="Frm_GponSN" name="Frm_GponSN" class="tdright" style="word-break:break-all">
+</td>
+</tr>
+<tr class="blue_1" id="tr_SoftwareVerExt">
+<td class="tdleft">&?cmn53;</td>
+<td id="Frm_SoftwareVerExtent" name="Frm_SoftwareVerExtent" class="tdright"><%=encodeHTML(SoftwareVerExtent);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dein003;</td>
+<td id="Frm_HardwareVer" name="Frm_HardwareVer" class="tdright"><%=encodeHTML(HardwareVer);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?dein004;</td>
+<td id="Frm_SoftwareVer" name="Frm_SoftwareVer" class="tdright"><%=encodeHTML(SoftwareVer);%></td>
+</tr>
+<tr style="display:none" class="white_1">
+<td class="tdleft">&?dein005;</td>
+<td id="Frm_BootVer" name="Frm_BootVer"  class="tdright"><%=encodeHTML(BootVer);%></td>
+</tr>
+<%
+if (getenv("JicaiFlag") != 1 && getenv("VID") == "" && getenv("Right") == 1 && regionhtml != "")
+{
+%>
+<tr class="white_1" id="tr_RegionCode">
+<td class="tdleft">区域</td>
+<td class="tdright"><%=regionhtml;%></td>
+</tr>
+<%
+}
+%>
+</table>
+</div>
+<div id="div4"></div>
+<script>
+if("<%=getenv("VID");%>" == "HY")
+{
+jslDiDisplay("tr_SoftwareVerExt");
+jslEnDisplay("tr_GponSN");
+var gponSn = "<%=GPONSN;%>";
+gponSn = gponSn.toUpperCase();
+document.getElementById("Frm_GponSN").innerHTML=gponSn;
+}
+if("<%=getenv("JicaiFlag");%>" == "1")
+{
+jslDiDisplay("tr_SoftwareVerExt");
+}
+if("<%=getenv("CountryCode");%>" == 620)
+{
+document.getElementById("Frm_CarrierName").innerHTML="&?dein008;";
+}
+</script>

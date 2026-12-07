@@ -1,0 +1,203 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "wlan_wepkey_gch.gch";
+IMPORT FILE "wlan_psk_gch.gch";
+IMPORT FILE "wlan_config_gch.gch";
+IMPORT FILE "wlan_bandsteering_gch.gch";
+IMPORT FILE "wlan_essid_getSSIDbyIndex_gch.gch";
+var FP_HANDLE, FP_VIEWID, FP_ERRORPARAM, FP_ERRORTYPE;
+var PARA[2] =
+{
+"WEPKey",
+"WEPKey"
+};
+create_form_start("fSubmit", "");
+createBasicHidden();
+create_hidden_sep("IF_PSKTAG", "");
+create_hidden_sep("IF_CONFIGTAG", "");
+create_hidden_sep("IF_WAPITAG", "");
+create_hidden_sep("IF_WEPKEYTAG", "");
+create_hidden_sep("IF_FWPORTAL", "");
+create_hidden_sep("WEPKey", "");
+for (var i = 0; i < 4; i++)
+{
+create_hidden_multiinstnewpara(FP_HANDLE,PARA, i, 1);
+}
+var WLAN_OBJNAME = "OBJ_WLANCONFIG_ID";
+var FP_PSKTAG = request("IF_PSKTAG");
+var FP_CONFIGTAG = request("IF_CONFIGTAG");
+var FP_FWPORTAL = request("IF_FWPORTAL");
+var FP_WAPITAG = request("IF_WAPITAG");
+var FP_WEPKEYTAG = request("IF_WEPKEYTAG");
+var FP_ACTION = request("IF_ACTION");
+var CardID = getenv("g_wlanSettingID");
+FP_VIEWID = request("IF_VIEWID");
+if (FP_VIEWID IS NULL)
+{
+query_list(WLAN_OBJNAME, CardID);
+FP_VIEWID = query_identity(0);
+}
+
+var FP_ERRORSTR = "SUCC";
+create_hidden_sep("isFromWLANCertUpload", request("isFromWLANCertUpload"));
+var WLAN_IDENTITY = "";
+var WLAN_INSTNUM = 0;
+var flag = 0;
+var attrInst = 1;
+var SSID_Exist = 0;
+var VIEWID_START = "IGD.LD1.WLAN1";
+var TotalNum = 5;
+var i = 1;
+if(CardID == "IGD.LD1.WLANBase2")
+{
+WLAN_INSTNUM=4;
+i = 5;
+TotalNum = 9;
+}
+for( ;i < TotalNum; i++)
+{
+var FP_HANDLE1 = create_paralist();
+get_inst(FP_HANDLE1, WLAN_OBJNAME, "IGD.LD1.WLAN"+i);
+var LocalSetEnalbe = get_para(FP_HANDLE1, "LocalSetEnable");
+if(LocalSetEnalbe == 1)
+{
+create_hidden_sep("WLAN_SSID"+WLAN_INSTNUM, "IGD.LD1.WLAN"+i);
+WLAN_INSTNUM = WLAN_INSTNUM + 1;
+if (FP_VIEWID == "IGD.LD1.WLAN"+i)
+{
+flag = 1;
+attrInst = i;
+}
+if(SSID_Exist == 0)
+{
+VIEWID_START = "IGD.LD1.WLAN"+i;
+SSID_Exist = 1;
+}
+}
+destroy_paralist(FP_HANDLE1);
+}
+create_hidden_sep("WLAN_INSTNUM", WLAN_INSTNUM);
+if (FP_VIEWID IS NULL)
+{
+FP_VIEWID = VIEWID_START;
+}
+if (flag == 0)
+{
+FP_PSKTAG    = "N";
+FP_CONFIGTAG = "N";
+FP_WEPKEYTAG = "N";
+FP_WAPITAG   = "N";
+FP_FWPORTAL = "N";
+FP_VIEWID = VIEWID_START;
+}
+var FP_SSIDATTR = attr("InternetGatewayDevice.LANDevice.1.WLANConfiguration."+attrInst+".SSID");
+var FP_EnableATTR = attr("InternetGatewayDevice.LANDevice.1.WLANConfiguration."+attrInst+".Enable");
+create_hidden_sep("IF_SSIDATTR", FP_SSIDATTR);
+create_hidden_sep("IF_EnableATTR", FP_EnableATTR);
+create_hidden_sep("IF_VIEWID", FP_VIEWID);
+if (FP_WEPKEYTAG == "Y" && FP_ACTION == "apply")
+{
+var decodePara[2] = {"WEPKey","temp"};
+requestParaDecode(decodePara,1);
+FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "WEPKeyIndex", request("WEPKeyIndex"));
+set_para(FP_HANDLE, "WEPKey", request("WEPKey"));
+set_inst(FP_HANDLE, "OBJ_WLANCURRWEPKEY_ID", FP_VIEWID);
+FP_ERRORSTR = getDisplayInstError(FP_ERRORSTR);
+
+
+}
+else if(FP_PSKTAG == "Y" && FP_ACTION == "apply")
+{
+var decodePara[2] = {"KeyPassphrase","temp"};
+requestParaDecode(decodePara,1);
+}
+FP_ERRORSTR = psk_func(FP_ACTION, FP_PSKTAG, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = config_func(FP_ACTION, FP_CONFIGTAG, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wlanbandsteering_func(FP_ACTION, FP_CONFIGTAG, FP_VIEWID, FP_ERRORSTR);
+if (FP_CONFIGTAG == "Y" && (FP_ACTION == "apply" || FP_ACTION == "new"))
+{
+var qosType = request("QosType");
+if (qosType == "SSID")
+{
+if(CardID == "IGD.LD1.WLANBase1")   
+{
+for(var i=0; i<4; i++)
+{
+var SSID_HANDLE = create_paralist();
+var j=i+1;
+set_para(SSID_HANDLE, "Priority", request("Priority"+i));
+var SSID_IDENTITY = set_inst(SSID_HANDLE, "OBJ_WLANCONFIG_ID", "IGD.LD1.WLAN"+j);
+}
+}
+if(CardID == "IGD.LD1.WLANBase2")    
+{
+for(var i=4; i<8; i++)
+{
+var SSID_HANDLE = create_paralist();
+var j=i+1;
+set_para(SSID_HANDLE, "Priority", request("Priority"+i));
+var SSID_IDENTITY = set_inst(SSID_HANDLE, "OBJ_WLANCONFIG_ID", "IGD.LD1.WLAN"+j);
+}
+}
+}
+}
+if(CardID == "IGD.LD1.WLANBase1")
+{
+for(var i=1; i< 5; i++)
+{
+var j=i-1;
+var  SSID_HANDLE = create_paralist();
+get_inst(SSID_HANDLE, "OBJ_WLANCONFIG_ID", "IGD.LD1.WLAN"+i);
+var tem_Priority = get_para(SSID_HANDLE,"Priority");
+create_hidden_sep("Priority"+j, tem_Priority);
+destroy_paralist(SSID_HANDLE);
+}
+}
+else if(CardID == "IGD.LD1.WLANBase2")
+{
+for(var i=5; i< 9; i++)
+{
+var j=i-1;
+var  SSID_HANDLE = create_paralist();
+get_inst(SSID_HANDLE, "OBJ_WLANCONFIG_ID", "IGD.LD1.WLAN"+i);
+var tem_Priority = get_para(SSID_HANDLE,"Priority");
+create_hidden_sep("Priority"+j, tem_Priority);
+destroy_paralist(SSID_HANDLE);
+}
+}
+if(FP_ERRORSTR == "SUCC")
+{
+FP_ERRORSTR = get_cmret();
+if (FP_ERRORSTR != "FAIL" && FP_ERRORSTR != "SUCC")
+{
+var cmret = "cmret_"+FP_ERRORSTR;
+FP_ERRORSTR = load_string(cmret);
+}
+FP_ERRORPARAM = get_errorparam();
+FP_ERRORTYPE = get_cmret_type();
+set_hidden("IF_ERRORSTR", FP_ERRORSTR);
+set_hidden("IF_ERRORPARAM", FP_ERRORPARAM);
+set_hidden("IF_ERRORTYPE", FP_ERRORTYPE);
+}
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 0, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 1, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 2, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 3, FP_VIEWID, FP_ERRORSTR);
+var FP_BeaconTypeATTR = attr("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.BeaconType");
+create_hidden_sep("IF_BeaconTypeATTR", FP_BeaconTypeATTR);
+var SSIDCombinePara[2] = {"CombineEnable","ZTE"};
+create_hidden_sep(SSIDCombinePara[0],"");
+if(FP_VIEWID == "IGD.LD1.WLAN1"){
+var SSIDCombine_OBJNAME = "OBJ_WLANSSIDCOMBINE_ID";
+var SSIDCombine_HANDLE, SSIDCombine_IDENTITY;
+if (FP_CONFIGTAG == "Y"){
+SSIDCombine_HANDLE = create_paralist();
+setpara(SSIDCombine_HANDLE, SSIDCombinePara[0]);
+set_inst(SSIDCombine_HANDLE, SSIDCombine_OBJNAME, "");
+}
+displayOldSingleInst(SSIDCombine_OBJNAME, SSIDCombine_IDENTITY, SSIDCombinePara, 1, FP_ERRORSTR);
+}
+create_form_end();
+getSSIDByIndex(2);
+%>

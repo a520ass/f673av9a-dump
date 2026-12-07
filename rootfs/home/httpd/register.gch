@@ -1,0 +1,79 @@
+<%
+var FP_INSTNUM  = query_list("OBJ_BRGRP_ID", "IGD");
+var FP_IDENTITY = "";
+var IPAddr = "192.168.1.1";
+var PageName = "tele_wanregister.gch";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_PON_VERSION_SWITCH_ID", FP_IDENTITY);
+var CountryCode = get_para(FP_HANDLE,"CountryCode");
+destroy_paralist(FP_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_USER_REGISTER", "");
+var userName = get_para(FP_HANDLE, "UserName");
+var result = get_para(FP_HANDLE, "Result");
+var status = get_para(FP_HANDLE, "Status");
+destroy_paralist(FP_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName = get_para(FP_HANDLE, "ModelName");
+destroy_paralist(FP_HANDLE);
+var RegionSpec = "";
+if(400 == CountryCode || 441== CountryCode || 406 == CountryCode)
+{
+RegionSpec = "_JS";
+}
+else if(414== CountryCode)
+{
+RegionSpec = "_ZJ";
+}
+else if(CountryCode == 417 || CountryCode == 404 || CountryCode == 429 || CountryCode == 401)
+{
+RegionSpec = "_loid";
+}
+if(getenv("VID")== "ZD")
+PageName = "tele_wanregister" + RegionSpec + "_zd.gch";
+else if(getenv("VID")== "HY")
+PageName = "tele_wanregister" + RegionSpec + "_hy.gch";
+else if(getenv("VID")== "GE")
+PageName = "tele_wanregister" + RegionSpec + "_ge.gch";
+else
+PageName = "tele_wanregister" + RegionSpec + ".gch";
+var RegMode = 0;
+var Province = "";
+if(FP_INSTNUM != 888 && FP_INSTNUM >= 1)
+{
+FP_IDENTITY = query_identity(0);
+}
+var GET_HANDLE = create_paralist();
+if("" != FP_IDENTITY)
+{
+get_inst(GET_HANDLE, "OBJ_BRGRP_ID", FP_IDENTITY);
+IPAddr = get_para(GET_HANDLE, "IPAddr");
+}
+destroy_paralist(GET_HANDLE);
+setenv("Br0IPAddr",IPAddr);
+GET_HANDLE = create_paralist();
+get_inst(GET_HANDLE, "OBJ_USER_REGISTER", "");
+RegMode = get_para(GET_HANDLE, "RegMode");
+Province = get_para(GET_HANDLE, "Province");
+destroy_paralist(GET_HANDLE);
+if(getenv("VID")== "GE"){
+IMPORT FILE PageName;
+}
+else if(status == "0" && result == "1")
+{
+="&?Reg_Note_01;";
+}
+else if(CountryCode == "620")
+{
+="&?Reg_Note_02;";
+}
+else
+{
+if(Province == "" && getenv("JicaiFlag") != 1 && getenv("VID") != "ZD" && getenv("VID") != "HY")
+{
+PageName = "version_switch.gch";
+}
+IMPORT FILE PageName ;
+}
+%>

@@ -1,0 +1,15 @@
+<%
+IMPORT FILE "manage_led_ctrl_gch.gch";
+IMPORT FILE "manage_led_ctrl_js.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?item_cmc023;</td>
+<td class="td2">
+<input name="Frm_LedSwitch" id="Frm_LedSwitch" type="checkbox" value="" /></td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+</table>

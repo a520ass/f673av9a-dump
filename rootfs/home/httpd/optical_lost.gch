@@ -1,0 +1,13 @@
+<%
+set_language("langcn.conf");
+%>
+<HTML>
+<HEAD><TITLE>optical lost</TITLE>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+</HEAD>
+<BODY>
+<CENTER><H1>上行线路没有激活，请检查光路是否正常！</H1></CENTER>
+</BODY>
+</HTML>

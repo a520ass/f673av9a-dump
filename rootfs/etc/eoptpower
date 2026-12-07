@@ -1,0 +1,40 @@
+#!/bin/sh
+
+echo "0、开启动态切换 ..."
+upgradetest zxfm one
+
+echo "无线1 ..."
+iwpriv wlan4 e2p 34=0011
+sendcmd 1 wlan_mgr wlansetall
+
+echo "USB2.0关闭"
+devmem2 0x9400001c w 0x01F1F37F
+devmem2 0x9400002c w 0x11003FF3
+
+echo "USB2.0关闭"
+devmem2 0x10E10064 w 0xFFE2
+
+echo " RGMII?关闭"
+fpga -w 2 b0000  0xFEFE7FFC
+fpga -w 2 b0004 0 
+
+echo " PON_PLL 关闭"
+devmem2 0x10e10038 w 0x8828142A
+
+echo "EPON/XEPON?MAC时钟关闭"
+#devmem2 0x17240000 w 0xFFF03F7F
+devmem2 0x17240000 w 0xFFFFC690
+
+echo "PON业务主频降到125M矩阵频率降到?167M"
+devmem2 0x10E1000C w 0xCED6
+
+echo "GEPHY MAC 开启EEE功能"
+fpga -w 2 0x0100d0 0xd00
+fpga -w 2 0x0200d0 0xd00
+fpga -w 2 0x0300d0 0xd00
+fpga -w 2 0x0400d0 0xd00
+
+echo "无线2 ..."
+sleep 5
+iwpriv wlan4 set 1T=1
+#iwpriv wlan0 set RadioOn=0
