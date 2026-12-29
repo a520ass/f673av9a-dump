@@ -1,0 +1,82 @@
+{
+ "format": "zte-fit/1",
+ "image": {
+  "dump": "/home/hw/data/f673/mtdblock7-kernel",
+  "size": 33554432,
+  "zte": "A",
+  "ver": "V2.2.0P2N1",
+  "koff": 320,
+  "ksize": 28180160,
+  "jffs2_start": 3932160,
+  "jffs2_end": 28180480
+ },
+ "fit": {
+  "file": "fit.itb",
+  "size": 3923611,
+  "sha256": "c38c7fe822db04dbed84462ba3b5a7c0777c32da808b50ed26c07f21bcec5d09",
+  "default": "conf@127",
+  "configurations": [
+   "conf@127",
+   "conf@127s",
+   "conf@128",
+   "conf@128s"
+  ]
+ },
+ "images": [
+  {
+   "name": "kernel@1GPON",
+   "path": "images/kernel@1GPON",
+   "type": "kernel",
+   "file": "kernel@1GPON.bin",
+   "size": 3813312,
+   "sha256": "1d762af8e9f138fdbc488564a1dd1733aecbcba4b99ca42f5a64046c3edc20b9",
+   "load": 1073774592,
+   "entry": 1073774592,
+   "description": "Linux kernel for 1GPON"
+  },
+  {
+   "name": "fdt@127",
+   "path": "images/fdt@127",
+   "type": "flat_dt",
+   "file": "fdt@127.dtb",
+   "size": 24627,
+   "sha256": "0ba26c2ea232ed58eb9f6c57abcc8b4ecd16a9c0dda733da024f6314b8754f91",
+   "load": null,
+   "entry": null,
+   "description": "Flattened Device Tree blob for 127"
+  },
+  {
+   "name": "fdt@128",
+   "path": "images/fdt@128",
+   "type": "flat_dt",
+   "file": "fdt@128.dtb",
+   "size": 29022,
+   "sha256": "dd44440c748b2410fd40022ba13d2cb6737044d5eaecb9362bcf079a54a354f0",
+   "load": null,
+   "entry": null,
+   "description": "Flattened Device Tree blob for 128"
+  },
+  {
+   "name": "fdt@127s",
+   "path": "images/fdt@127s",
+   "type": "flat_dt",
+   "file": "fdt@127s.dtb",
+   "size": 24940,
+   "sha256": "3c794175cfb381e29e7107f0f6a3f5356272f009dd05a36c03d5c2214ed148d7",
+   "load": 1207959552,
+   "entry": 1207959552,
+   "description": "Flattened Device Tree blob for 127s"
+  },
+  {
+   "name": "fdt@128s",
+   "path": "images/fdt@128s",
+   "type": "flat_dt",
+   "file": "fdt@128s.dtb",
+   "size": 29151,
+   "sha256": "a1a77c16acef2f39a04ef01bc1b045576effff4d587a375ae5e2bf1525d787a9",
+   "load": 1207959552,
+   "entry": 1207959552,
+   "description": "Flattened Device Tree blob for 128s"
+  }
+ ]
+}
