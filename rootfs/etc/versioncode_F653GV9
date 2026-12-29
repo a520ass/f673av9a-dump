@@ -1,0 +1,152 @@
+/* 地区码，地区名称，定制硬件版本号，定制sip软件版本号，定制h248软件版本号 */
+/* 国家码 */
+#define DEFAULT_CFG                    0    /* 基本默认配置文件 */
+/* 地区码 */
+#define DEFAULT_JIANGSU_CFG            200    /* 江苏省默认配置文件 */
+#define DEFAULT_XINJIANG_CFG           201   /* 新疆默认配置文件 */
+#define DEFAULT_HAINANDIANXIN_CFG      202   /* 海南电信默认配置文件 */
+#define DEFAULT_TIANJIN_CFG            203   /* 天津默认配置文件 */
+#define DEFAULT_ANHUI_CFG              204   /* 安徽默认配置文件 */
+#define DEFAULT_SHANGHAI_CFG           205   /* 上海默认配置文件 */
+#define DEFAULT_CHONGQING_CFG          206   /* 重庆默认配置文件 */
+#define DEFAULT_BEIJING_CFG            207   /* 北京默认配置文件 */
+#define DEFAULT_SICHUAN_CFG            208   /* 四川默认配置文件 */
+#define DEFAULT_SHANDONG_CFG           209   /* 山东默认配置文件 */
+#define DEFAULT_GUANGDONG_CFG          210   /* 广东默认配置文件 */
+#define DEFAULT_HUBEI_CFG              211   /* 湖北默认配置文件 */
+#define DEFAULT_FUJIAN_CFG             212   /* 福建默认配置文件 */
+#define DEFAULT_SUZHOU_CFG             213   /* 苏州默认配置文件 */
+#define DEFAULT_ZHEJIANG_CFG           214   /* 浙江默认配置文件 */
+#define DEFAULT_SHANXI_CFG             215   /* 陕西默认配置文件 */
+#define DEFAULT_HUNAN_CFG              216   /* 湖南默认配置文件 */
+#define DEFAULT_YUNNAN_CFG             217   /* 云南默认配置文件 */
+#define DEFAULT_XIZANG_CFG             218   /* 西藏默认配置文件 */
+#define DEFAULT_HEILONGJIANG_CFG       219   /* 黑龙江默认配置文件 */
+#define DEFAULT_GUIZHOU_CFG            220   /* 贵州默认配置文件*/
+#define DEFAULT_SHANXI2_CFG            221   /* 山西默认配置文件*/
+#define DEFAULT_HEBEI_CFG              222   /* 河北默认配置文件*/
+#define DEFAULT_NINGXIA_CFG            223   /* 宁夏默认配置文件*/
+#define DEFAULT_GUANGXI_CFG            224   /* 广西默认配置文件*/
+#define DEFAULT_JIANGXI_CFG            225   /* 江西默认配置文件*/
+#define DEFAULT_GANSU_CFG              226   /* 甘肃默认配置文件*/
+#define DEFAULT_QINGHAI_CFG            227   /* 青海默认配置文件*/
+#define DEFAULT_XIAN_CFG               228   /* 西安-咸阳默认配置文件*/
+#define DEFAULT_LIAONING_CFG           229   /* 辽宁默认配置文件*/
+#define DEFAULT_JILIN_CFG              230   /* 吉林默认配置文件*/
+#define DEFAULT_NEIMENG_CFG            231   /* 内蒙默认配置文件*/
+#define DEFAULT_HENAN_CFG              232   /* 河南默认配置文件*/
+
+/* 国家地区编码 -- 联通定制 */
+#define DEFAULT_JIANGSU_CUC_CFG        300   /* 江苏默认配置文件 */
+#define DEFAULT_XINJIANG_CUC_CFG       301   /* 新疆默认配置文件 */
+#define DEFAULT_HAINAN_CUC_CFG         302   /* 海南默认配置文件 */
+#define DEFAULT_TIANJIN_CUC_CFG        303   /* 天津默认配置文件 */
+#define DEFAULT_ANHUI_CUC_CFG          304   /* 安徽默认配置文件 */
+#define DEFAULT_SHANGHAI_CUC_CFG       305   /* 上海默认配置文件 */
+#define DEFAULT_CHONGQING_CUC_CFG      306   /* 重庆默认配置文件 */
+#define DEFAULT_BEIJING_CUC_CFG        307   /* 北京默认配置文件 */
+#define DEFAULT_SICHUAN_CUC_CFG        308   /* 四川默认配置文件 */
+#define DEFAULT_SHANDONG_CUC_CFG       309   /* 山东默认配置文件 */
+#define DEFAULT_GUANGDONG_CUC_CFG      310   /* 广东默认配置文件 */
+#define DEFAULT_HUBEI_CUC_CFG          311   /* 湖北默认配置文件 */
+#define DEFAULT_FUJIAN_CUC_CFG         312   /* 福建默认配置文件 */
+#define DEFAULT_SUZHOU_CUC_CFG         313   /* 苏州默认配置文件 */
+#define DEFAULT_ZHEJIANG_CUC_CFG       314   /* 浙江默认配置文件 */
+#define DEFAULT_SHANXI_CUC_CFG         315   /* 陕西默认配置文件 */
+#define DEFAULT_HUNAN_CUC_CFG          316   /* 湖南默认配置文件 */
+#define DEFAULT_YUNNAN_CUC_CFG         317   /* 云南默认配置文件 */
+#define DEFAULT_XIZANG_CUC_CFG         318   /* 西藏默认配置文件 */
+#define DEFAULT_HEILONGJIANG_CUC_CFG   319   /* 黑龙江默认配置文件 */
+#define DEFAULT_GUIZHOU_CUC_CFG        320   /* 贵州默认配置文件*/
+#define DEFAULT_SHANXI2_CUC_CFG        321   /* 山西默认配置文件*/
+#define DEFAULT_HEBEI_CUC_CFG          322   /* 河北默认配置文件*/
+#define DEFAULT_NINGXIA_CUC_CFG        323   /* 宁夏默认配置文件*/
+#define DEFAULT_GUANGXI_CUC_CFG        324   /* 广西默认配置文件*/
+#define DEFAULT_JIANGXI_CUC_CFG        325   /* 江西默认配置文件*/
+#define DEFAULT_GANSU_CUC_CFG          326   /* 甘肃默认配置文件*/
+#define DEFAULT_QINGHAI_CUC_CFG        327   /* 青海默认配置文件*/
+#define DEFAULT_XIAN_CUC_CFG           328   /* 西安-咸阳默认配置文件*/
+#define DEFAULT_LIAONING_CUC_CFG       329   /* 辽宁默认配置文件*/
+#define DEFAULT_JILIN_CUC_CFG          330   /* 吉林默认配置文件*/
+#define DEFAULT_NEIMENG_CUC_CFG        331   /* 内蒙默认配置文件*/
+#define DEFAULT_HENAN_CUC_CFG          332   /* 河南默认配置文件*/
+#define DEFAULT_EMS_CUC_CFG            350   /* ems通用默认配置文件*/
+
+/* 国家地区编码 -- 移动定制 */
+#define DEFAULT_JIANGSU_CMC_CFG        400   /* 江苏默认配置文件 */
+#define DEFAULT_XINJIANG_CMC_CFG       401   /* 新疆默认配置文件 */
+#define DEFAULT_HAINAN_CMC_CFG         402   /* 海南默认配置文件 */
+#define DEFAULT_TIANJIN_CMC_CFG        403   /* 天津默认配置文件 */
+#define DEFAULT_ANHUI_CMC_CFG          404   /* 安徽默认配置文件 */
+#define DEFAULT_SHANGHAI_CMC_CFG       405   /* 上海默认配置文件 */
+#define DEFAULT_CHONGQING_CMC_CFG      406   /* 重庆默认配置文件 */
+#define DEFAULT_BEIJING_CMC_CFG        407   /* 北京默认配置文件 */
+#define DEFAULT_SICHUAN_CMC_CFG        408   /* 四川默认配置文件 */
+#define DEFAULT_SHANDONG_CMC_CFG       409   /* 山东默认配置文件 */
+#define DEFAULT_GUANGDONG_CMC_CFG      410   /* 广东默认配置文件 */
+#define DEFAULT_HUBEI_CMC_CFG          411   /* 湖北默认配置文件 */
+#define DEFAULT_FUJIAN_CMC_CFG         412   /* 福建默认配置文件 */
+#define DEFAULT_SUZHOU_CMC_CFG         413   /* 苏州默认配置文件 */
+#define DEFAULT_ZHEJIANG_CMC_CFG       414   /* 浙江默认配置文件 */
+#define DEFAULT_SHANXI_CMC_CFG         415   /* 陕西默认配置文件 */
+#define DEFAULT_HUNAN_CMC_CFG          416   /* 湖南默认配置文件 */
+#define DEFAULT_YUNNAN_CMC_CFG         417   /* 云南默认配置文件 */
+#define DEFAULT_XIZANG_CMC_CFG         418   /* 西藏默认配置文件 */
+#define DEFAULT_HEILONGJIANG_CMC_CFG   419   /* 黑龙江默认配置文件 */
+#define DEFAULT_GUIZHOU_CMC_CFG        420   /* 贵州默认配置文件*/
+#define DEFAULT_SHANXI2_CMC_CFG        421   /* 山西默认配置文件*/
+#define DEFAULT_HEBEI_CMC_CFG          422   /* 河北默认配置文件*/
+#define DEFAULT_NINGXIA_CMC_CFG        423   /* 宁夏默认配置文件*/
+#define DEFAULT_GUANGXI_CMC_CFG        424   /* 广西默认配置文件*/
+#define DEFAULT_JIANGXI_CMC_CFG        425   /* 江西默认配置文件*/
+#define DEFAULT_GANSU_CMC_CFG          426   /* 甘肃默认配置文件*/
+#define DEFAULT_QINGHAI_CMC_CFG        427   /* 青海默认配置文件*/
+#define DEFAULT_XIAN_CMC_CFG           428   /* 西安-咸阳默认配置文件*/
+#define DEFAULT_LIAONING_CMC_CFG       429   /* 辽宁默认配置文件*/
+#define DEFAULT_JILIN_CMC_CFG          430   /* 吉林默认配置文件*/
+#define DEFAULT_NEIMENG_CMC_CFG        431   /* 内蒙默认配置文件*/
+#define DEFAULT_HENAN_CMC_CFG          432   /* 河南默认配置文件*/
+#define DEFAULT_JICAI_CMC_CFG          466   /* 集采版本默认配置文件 */
+#define DEFAULT_REGIONCOMMON_CMC_CFG   498   /*移动版本通用地区配置版本不用default是为了不影响产侧*/
+
+
+#define DEFAULT_EMS_CMC_CFG            450   /* ems通用默认配置文件*/
+
+
+/* 请在下面按格式填写地区的定制软件版本号 */
+0,Default,,V2.2.0P1T11,V2.2.0P1T11
+400,Jiangsu,,V2.2.0P1T11,V2.2.0P1T11
+401,Xinjiang,,V2.2.0P1T11,V2.2.0P1T11
+402,Hainan,,V2.2.0P1T11,V2.2.0P1T11
+403,Tianjin,,V2.2.0P1T11,V2.2.0P1T11
+404,Anhui,,V2.2.0P1T11,V2.2.0P1T11
+405,Shanghai,,V2.2.0P1T11,V2.2.0P1T11
+406,Chongqing,,V2.2.0P1T11,V2.2.0P1T11
+407,Beijing,,V2.2.0P1T11,V2.2.0P1T11
+408,Sichuan,,V2.2.0P1T11,V2.2.0P1T11
+409,Shandong,,V2.2.0P1T11,V2.2.0P1T11
+410,Guangdong,,V2.2.0P1T11,V2.2.0P1T11
+411,Hubei,,V2.2.0P1T11,V2.2.0P1T11
+412,Fujian,,V2.2.0P1T11,V2.2.0P1T11
+414,Zhejiang,,V2.2.0P1T11,V2.2.0P1T11
+415,Shanxi,,V2.2.0P1T11,V2.2.0P1T11
+416,Hunan,,V2.2.0P1T11,V2.2.0P1T11
+417,Yunnan,,V2.2.0P1T11,V2.2.0P1T11
+418,Xizang,,V2.2.0P1T11,V2.2.0P1T11
+419,Heilongjiang,,V2.2.0P1T11,V2.2.0P1T11
+420,Guizhou,,V2.2.0P1T11,V2.2.0P1T11
+421,Shanxi2,,V2.2.0P1T11,V2.2.0P1T11
+422,Hebei,,V2.2.0P1T11,V2.2.0P1T11
+423,Ningxia,,V2.2.0P1T11,V2.2.0P1T11
+424,Guangxi,,V2.2.0P1T11,V2.2.0P1T11
+425,Jiangxi,,V2.2.0P1T11,V2.2.0P1T11
+426,Gansu,,V2.2.0P1T11,V2.2.0P1T11
+427,Qinghai,,V2.2.0P1T11,V2.2.0P1T11
+429,Liaoning,,V2.2.0P1T11,V2.2.0P1T11
+430,Jilin,,V2.2.0P1T11,V2.2.0P1T11
+431,Neimeng,,V2.2.0P1T11,V2.2.0P1T11
+432,Henan,,V2.2.0P1T11,V2.2.0P1T11
+466,Jicai,,V2.2.0P1T11,V2.2.0P1T11
+498,Regioncommon,,V2.2.0P1T11,V2.2.0P1T11
+
+

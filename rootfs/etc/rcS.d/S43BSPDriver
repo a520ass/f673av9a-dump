@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# insmod BSP driver module
+test -e /kmodule/ex_gpio.ko && /sbin/insmod /kmodule/ex_gpio.ko
+/sbin/insmod /kmodule/bspdriver.ko
