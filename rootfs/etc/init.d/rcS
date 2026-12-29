@@ -11,7 +11,7 @@ PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/java/bin:/var/tmp/wireless
 
 CLASSPATH=/usr/java/lib/rt.jar:/usr/java/lib/resources.jar:/usr/java/lib/jsse.jar:/usr/java/lib/jce.jar:/usr/java/lib/jce.jar:/usr/java/lib/charsets.jar
 
-LD_LIBRARY_PATH=/lib:/usr/java/lib:/usr/java/lib/arm/jli:/usr/java/lib/arm/server:/usr/java/lib/arm:/usr/java/lib/extralib
+LD_LIBRARY_PATH=/lib:/usr/java/lib:/usr/java/lib/arm/jli:/usr/java/lib/arm/server:/usr/java/lib/arm:/usr/java/lib/extralib:/var/tmp/wireless/lib
 
 runlevel=S
 prevlevel=N
@@ -19,11 +19,7 @@ umask 022
 export PATH runlevel prevlevel CLASSPATH LD_LIBRARY_PATH
 # load patch module first
 insmod /kmodule/shellproc.ko
-
-cpunum=`cat /proc/cpuinfo|grep processor|wc -l`
-if [ $cpunum -gt 1 ]; then
 insmod /kmodule/patch.ko
-fi
 
 #
 #	Source defaults.
@@ -137,10 +133,15 @@ copy_CFGFILE_by_REGIONCODE() {
 
 	regioncode=$1
 	regionname=`busybox awk -F: -v regioncode="$regioncode" '$1==regioncode {print $2}' $ETC_DB_REGIONCODE`
+	boardtype=`cat /proc/csp/boardtype`
 	echo "==================================================================="
 	echo "region code:$regioncode"
 	echo "region name:$regionname"
+	echo "board type:$boardtype"
+	ETC_DB_CFG_XML=/etc/db_default_${regionname}_${boardtype}_cfg.xml
+	if [ ! -f "$ETC_DB_CFG_XML" ]; then
 	ETC_DB_CFG_XML=/etc/db_default_${regionname}_cfg.xml
+	fi
 	if [ -f "$ETC_DB_CFG_XML" ]; then
 		busybox cmp $ETC_DB_CFG_XML $USR_DB_DEFAULT_CFG_XML 1>/dev/null 2>&1
 		if [ $? -ne 0 ]; then
@@ -216,6 +217,12 @@ mkdir /sys/fs/cgroup/cpu/osgi
 mkdir /sys/fs/cgroup/memory/osgi
 echo 1 > /sys/fs/cgroup/memory/osgi/memory.oom_control
 
+# for gamebooster start
+mkdir /sys/fs/cgroup/cpu/gamebooster
+mkdir /sys/fs/cgroup/memory/gamebooster
+echo 1 > /sys/fs/cgroup/memory/gamebooster/memory.oom_control
+# gamebooster end
+
 echo 3 > /proc/sys/vm/drop_caches
 
 #
@@ -246,61 +253,17 @@ if [ x != x"${supportkmemleakstr}" ];then
     mount -t debugfs nodev /sys/kernel/debug
 fi
 
-rm -rf /opt/upt/apps/info/crash_info
-rm -rf /opt/upt/apps/info/reboot_info
-rm -rf /userconfig/crash
-
-if [ ! -s /userconfig/kerpdrec_time ]; then
-    echo "kerpdrec_time empty,so rm."
-    rm -rf /userconfig/kerpdrec_time
-    rm -rf /userconfig/kerpdrec_info
+if [ -f /userconfig/ttyredir.cfg ];
+then
+        iParm=$(cat /userconfig/ttyredir.cfg)
+        echo "open tty redir to file (Type:$iParm)"
+        redir -l 10 -f $iParm &
+        rm -rf /userconfig/ttyredir.cfg
 fi
 
-echo "crash_time 3" > /proc/zteinfo/bbx/backup && echo -n `cat /proc/zteinfo/bbx/backup` > /userconfig/crash_time
-echo "begind_panic_in"
-
-###echo "test_for_null"
-###rm -rf /userconfig/crash_time
-####touch /userconfig/crash_time
-kerrecfilename=/var/kerpdrec_info
-
-if [ ! -s /userconfig/crash_time ]; then
-    rm -rf /userconfig/crash_time
-    echo "len_zero"
-    if [ -f /userconfig/kerpdrec_time ]; then
-		getkerpdinfo -d $kerrecfilename
-        echo "======dump_crash_begin===$kerrecfilename======"
-        test -e /userconfig/kerpdrec_time && echo -n "{\"Time\":\""> /opt/upt/apps/info/reboot_info && echo -n `cat /userconfig/kerpdrec_time` >> /opt/upt/apps/info/reboot_info && echo -n "\",\"Source\":\"Exception" >> /opt/upt/apps/info/reboot_info && echo -n "\"}">>/opt/upt/apps/info/reboot_info
-        test -e /userconfig/kerpdrec_time && echo -n "{\"Time\":\""> /opt/upt/apps/info/crash_info && echo -n `cat /userconfig/kerpdrec_time` >> /opt/upt/apps/info/crash_info && echo -n "\",\"Info\":\"" >> /opt/upt/apps/info/crash_info && echo -n `cat $kerrecfilename`>>/opt/upt/apps/info/crash_info && echo -n "\"}">>/opt/upt/apps/info/crash_info
-        echo "1" > /userconfig/crash
-    fi
-#/userconfig/crash_time
-else
-    echo "dump_begin_in"
-    test -e /userconfig/crash_time && echo "======dump crash begin======"
-    test -e /userconfig/crash_time && echo -n "{\"Time\":\""> /opt/upt/apps/info/reboot_info && echo -n `cat /userconfig/crash_time` >> /opt/upt/apps/info/reboot_info && echo -n "\",\"Source\":\"Exception" >> /opt/upt/apps/info/reboot_info && echo -n "\"}">>/opt/upt/apps/info/reboot_info
-    test -e /userconfig/crash_time && echo -n "{\"Time\":\""> /opt/upt/apps/info/crash_info && echo -n `cat /userconfig/crash_time` >> /opt/upt/apps/info/crash_info && echo -n "\",\"Info\":\"" >> /opt/upt/apps/info/crash_info && echo "panic 3">/proc/zteinfo/bbx/backup && echo -n `cat /proc/zteinfo/bbx/backup`>>/opt/upt/apps/info/crash_info && echo -n "\"}">>/opt/upt/apps/info/crash_info
-    test -e /userconfig/crash_time && echo "======dump crash done.======"
-    echo "1" > /userconfig/crash
-#/userconfig/crash_time
-fi
-
-test -e /opt/upt/apps/info/crash_info && chmod 777 /opt/upt/apps/info/crash_info
-
-if [ ! -f /opt/upt/apps/info/reboot_info ]; then
-    echo "delete /userconfig/crash"
-    rm -rf /userconfig/crash
-else
-    echo "chmod reboot_info"
-    chmod 777 /opt/upt/apps/info/reboot_info
-    rm -rf /opt/upt/apps/info/reboot_info.1
-fi
-
-echo "clear_panic"
-rm -rf /userconfig/crash_time
-rm -rf /userconfig/kerpdrec_time
-rm -rf $kerrecfilename
-rm -rf /userconfig/kerpdrec_info
+echo "exec_getkerpdinfo_start"
+getkerpdinfo
+echo "exec_getkerpdinfo_end"
 
 #
 # auto-start pc

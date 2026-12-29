@@ -1,6 +1,0 @@
-<%
-query_list("OBJ_WLANSETTING_ID", "IGD");
-setenv("g_wlanSettingID", query_identity(1));
-setenv("wlanIDname", "5G");
-IMPORT FILE "pon_net_wlan_conf_t.gch";
-%>

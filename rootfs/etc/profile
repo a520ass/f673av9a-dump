@@ -3,7 +3,7 @@
 
 CLASSPATH=".:/usr/java/lib/rt.jar:/usr/java/lib/resources.jar:/usr/java/lib/jsse.jar:/usr/java/lib/jce.jar:/usr/java/lib/jce.jar:/usr/java/lib/charsets.jar"
 
-LD_LIBRARY_PATH="/lib:/usr/java/lib:/usr/java/lib/mips/jli:/usr/java/lib/mips/server:/usr/java/lib/mips:/usr/java/lib/extralib"
+LD_LIBRARY_PATH="/lib:/usr/java/lib:/usr/java/lib/mips/jli:/usr/java/lib/mips/server:/usr/java/lib/mips:/usr/java/lib/extralib:/var/tmp/wireless/lib"
 
 PATH="/sbin:/usr/sbin:/usr/bin:/bin:/usr/java/bin:/var/tmp/wireless"
 

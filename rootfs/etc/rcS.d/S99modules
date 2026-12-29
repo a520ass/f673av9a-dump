@@ -3,8 +3,29 @@
 # reg
 
 /sbin/insmod /kmodule/tagparam_mod.ko
+/sbin/insmod /kmodule/tun.ko
+cpumode=`cat /proc/capability/boardtype | grep 'cpuid' | cut -d ':' -f 2`
+for h in 3 4
+do
+    if [ $h -eq $cpumode ]
+    then
+         echo "correct cpuid type plat_128s.ko"
+         /sbin/insmod /kmodule/plat_128s.ko
+         break
+    fi
+done
+for i in 1 2
+do
+    if [ $i -eq $cpumode ]
+    then
+         echo "correct cpuid type plat_127128.ko"
+         /sbin/insmod /kmodule/plat_127128.ko
+         break
+    fi
+done
 
-/sbin/insmod /kmodule/plat_128s.ko
+
+#/sbin/insmod /kmodule/plat_128s.ko
 /sbin/insmod /kmodule/zx_ponreg.ko
 
 #/sbin/insmod /kmodule/usb_led.ko
@@ -12,7 +33,27 @@ test -e /kmodule/peripheral.ko  && insmod /kmodule/peripheral.ko
 
 
 # tm sdk
-/sbin/insmod /kmodule/tm_128s.ko
+
+#/sbin/insmod /kmodule/tm_128s.ko
+for h in 3 4
+do
+    if [ $h -eq $cpumode ]
+    then
+         echo "correct cpuid type tm_128s.ko"
+         /sbin/insmod /kmodule/tm_128s.ko
+         break
+    fi
+done
+
+for i in 1 2
+do
+    if [ $i -eq $cpumode ]
+    then
+         echo "correct cpuid type tm_127128.ko"
+         /sbin/insmod /kmodule/tm_127128.ko 
+         break
+    fi
+done
 
 /sbin/insmod  /kmodule/ZX279511.ko
 module=`lsmod|awk -F " " '{print $1}'|grep ZX279511`
@@ -27,7 +68,7 @@ rmmod GN25L95
 fi
 
 ifconfig pon up
-ifconfig omci up
+#ifconfig omci up
 # ethdrv
 #chizi for ethdrv
 /sbin/insmod /kmodule/netdriver.ko
@@ -35,11 +76,38 @@ ifconfig sw up
 
 
 
-# gponmac sdk
-/sbin/insmod /kmodule/zte_gpon_12x_12xs.ko
+#
+#EPON&GPON union ver
+#
+ponmode=`cat /proc/capability/portinfo | grep 'wan' | cut -d ':' -f 2`
+#emsk=$((16#1a0))
+#gmsk=$((16#e40))
+# gpon mask : 0x40 0x200 0x400 0x800
+# epon mask : 0x20 0x80  0x100
 
-# gpondrv
-/sbin/insmod /kmodule/gpondrv.ko
+for e in 32 128 256
+do
+    if [ $e -eq $ponmode ]
+    then
+         echo "correct epon type"
+         /sbin/insmod /kmodule/eponmac_12x_12xs.ko 
+         /sbin/insmod /kmodule/epondrv.ko
+         ifconfig oam up
+         break
+    fi
+done
+
+for g in 64 512 1024 2048
+do
+     if [ $g -eq $ponmode ]
+     then
+          echo "correct gpon type"
+          /sbin/insmod /kmodule/zte_gpon_12x_12xs.ko
+          /sbin/insmod /kmodule/gpondrv.ko
+          ifconfig omci up
+          break
+     fi
+done
 
 # switch 
 /sbin/insmod /kmodule/switch.ko
@@ -54,6 +122,13 @@ if [ "$POTS" != "0" ];then
     /sbin/insmod /kmodule/kudp.ko
     /sbin/insmod /kmodule/voip_codec.ko
     /sbin/insmod /kmodule/dsp_dev.ko
+fi
+
+# wifi performance idm irq band cpu1
+CPU=`grep 'cpuname' /proc/capability/boardtype | sed -e 's/cpuname *: *//g'`
+if [ "$CPU" == "ZX279128S" ]; then
+    IDMIRQ=`grep 'idm' /proc/interrupts | cut -c 2-3`
+    echo 2 > /proc/irq/$IDMIRQ/smp_affinity
 fi
 
 ifconfig idm0 up

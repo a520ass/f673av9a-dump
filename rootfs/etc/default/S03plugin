@@ -1,0 +1,59 @@
+#!/bin/sh
+
+nand kread /dev/mtd11 0 0x20000 /var/plugin
+if hexdump /var/plugin |grep "4255 2349 0001"; then
+    echo "  Has found plugin ubifsimg!"
+    ubiattach /dev/ubi_ctrl -m 11
+    if [ -f /sys/class/ubi/ubi0/volumes_count ];then
+        if cat /sys/class/ubi/ubi0/volumes_count |grep 0;then
+          echo "  No found volume!"
+          ubimkvol /dev/ubi0 -n 0 -N plugin_ubifs -m
+        else
+          echo "  No need make volume!"
+        fi
+    else
+        echo "maybe format failed, No found plugin ubifsimg!"
+        ubiformat /dev/mtd11 -q -e 0 -y
+        ubiattach /dev/ubi_ctrl -m 11
+        ubimkvol /dev/ubi0 -n 0 -N plugin_ubifs -m
+    fi
+else
+    echo "  No found plugin ubifsimg!"
+    ubiformat /dev/mtd11 -q -e 0 -y
+    ubiattach /dev/ubi_ctrl -m 11
+    ubimkvol /dev/ubi0 -n 0 -N plugin_ubifs -m
+fi
+rm -rf /var/plugin
+
+echo "  Mounting ubifs /dev/mtdblock11 /opt/upt/apps"
+mount -t ubifs ubi0_0 /opt/upt/apps -o nosuid
+
+ubimountro=`mount |grep ubi0_0|grep ro`
+echo "$ubimountro"
+if [ -n "$ubimountro" ];then
+    echo "plugin is ro, remount"
+    umount /opt/upt/apps
+    ubidetach -m 11
+    ubiformat /dev/mtd11 -q -e 0 -y
+    ubiattach /dev/ubi_ctrl -m 11
+    ubimkvol /dev/ubi0 -n 0 -N plugin_ubifs -m
+    mount -t ubifs ubi0_0 /opt/upt/apps -o nosuid
+fi
+
+ubimountrw=`mount |grep ubi0_0|grep rw`
+echo "$ubimountrw"
+if [ -z "$ubimountrw" ];then
+    echo "plugin mount failed, remount"
+    ubidetach -m 11
+    ubiformat /dev/mtd11 -q -e 0 -y
+    ubiattach /dev/ubi_ctrl -m 11
+    ubimkvol /dev/ubi0 -n 0 -N plugin_ubifs -m
+    mount -t ubifs ubi0_0 /opt/upt/apps -o nosuid
+fi
+
+#Create directory for AppRoute and AppFilter Test
+#CONFIG_CSPCORE_DB_DISTRIBUTED_STORAGE
+if [ ! -d /opt/upt/apps/userconfig ]
+then
+    mkdir /opt/upt/apps/userconfig
+fi

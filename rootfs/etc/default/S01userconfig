@@ -5,8 +5,10 @@ echo "Pre-initialization script ..."
 echo "  Mounting ramdisk at /var"
 mount -t tmpfs -o size=20480k tmpfs /var
 
+mount -t tmpfs -o size=25600k tmpfs /vasdocker
+
 echo "  Mounting ramdisk at /upgtempfile"
-mount -t tmpfs -o size=81920k tmpfs /upgtempfile
+mount -t tmpfs -o noexec,size=81920k tmpfs /upgtempfile
 test -e /var/ct/tmp || mkdir -p /var/ct/tmp/
 mkdir -p /var/tmp
 mkdir -p /var/log
@@ -18,7 +20,7 @@ mount -t tmpfs -o size=2048k tmpfs /var/osstmp
 mkdir -p /var/iproute2
 echo "" > /var/iproute2/rt_tables
 
-mount -t tmpfs -o size=2048k tmpfs /mnt/
+mount -t tmpfs -o noexec,size=2048k tmpfs /mnt/
 
 mkdir -p /var/felix-temp
 mount -t tmpfs -o size=16384k tmpfs /var/felix-temp
@@ -172,6 +174,12 @@ if [ -z "$ubimountinfo" ]; then
     ubimkvol /dev/ubi1 -n 0 -N plugin_ubifs -m
     mount -t ubifs -o sync ubi1_0 /usr/plugin
 fi
+
+mkdir -p /usr/plugin/bvasPlug
+ln -s /usr/plugin/bvasPlug /tmp/bvasPlug
+
+mkdir -p /vasdocker/bvas
+ln -s /vasdocker/bvas /tmp/bvas
 
 chown -R osgi /usr/plugin
 chown osgi /var/

@@ -1,1 +1,0 @@
-<%IMPORT FILE "common_gch.gch";var FP_OBJNAME = "OBJ_FLOWRL_ID";var FP_MULTIDISPLAY = 0;var FP_PARANUM = 8;var PARA[8] ={"UpMode","UpInterface","UpVlanTag","UpIPRange","DownMode","DownInterface","DownVlanTag","DownIPRange"};getOldPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);%>

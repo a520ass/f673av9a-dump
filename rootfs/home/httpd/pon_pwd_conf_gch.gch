@@ -1,1 +1,0 @@
-<%var AccessType = getenv("AccessType");if(AccessType == "EPON"){IMPORT FILE "epon_pwd_conf_gch.gch";}else {IMPORT FILE "gpon_pwd_conf_gch.gch";}%>

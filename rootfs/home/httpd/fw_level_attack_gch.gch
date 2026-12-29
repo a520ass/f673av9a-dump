@@ -1,1 +1,0 @@
-<%IMPORT FILE "common_gch.gch";var FP_OBJNAME = "OBJ_FWLEVEL_ATTACK_ID";var FP_MULTIDISPLAY = 0;var FP_PARANUM = 6;var PARA[6] ={"Level","AntiAttack","PortScan","InvalidPacketDeny","Ipv4Spi","Ipv6Spi"};getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);%>
